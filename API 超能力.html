@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 超能力 - 超能力工场</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        .top-nav {
+            background: white; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 1.8rem; }
+        .logo-text h1 { font-size: 1.3rem; font-weight: bold; color: #333; }
+        .logo-text p { font-size: 0.75rem; color: #999; }
+        .search-bar { flex: 1; max-width: 400px; margin: 0 20px; }
+        .search-bar input {
+            width: 100%; padding: 10px 15px;
+            border: 2px solid #e0e0e0; border-radius: 25px;
+            font-size: 0.9rem; outline: none;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .filter-bar {
+            background: white; border-radius: 15px; padding: 20px; margin-bottom: 20px;
+        }
+        .filter-row { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .filter-label {
+            font-size: 0.9rem; font-weight: bold; color: #666;
+            display: flex; align-items: center; gap: 8px; min-width: 80px;
+        }
+        .filter-btn {
+            padding: 8px 16px; border-radius: 20px; font-size: 0.85rem;
+            cursor: pointer; background: #f8f9fa; border: 2px solid #e0e0e0;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border-color: #667eea;
+        }
+        .stats-bar {
+            background: rgba(255,255,255,0.95); border-radius: 15px;
+            padding: 15px 20px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .stats-left { display: flex; gap: 20px; }
+        .stat-value { font-weight: bold; color: #667eea; }
+        .stat-label { color: #999; font-size: 0.85rem; }
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .api-card {
+            background: white; border-radius: 15px; padding: 20px;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .api-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .api-card-header {
+            display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px;
+        }
+        .api-card-icon {
+            width: 60px; height: 60px; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+        }
+        .icon-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .icon-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .icon-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .icon-4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .icon-5 { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .icon-6 { background: linear-gradient(135deg, #30cfd0, #330867); }
+        .api-card-title { font-size: 1.1rem; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .api-card-author { font-size: 0.8rem; color: #999; }
+        .api-card-desc {
+            font-size: 0.9rem; color: #666; line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .api-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+        .tag {
+            padding: 4px 10px; border-radius: 12px;
+            font-size: 0.75rem; font-weight: bold;
+        }
+        .tag-hot { background: #ffebee; color: #d32f2f; }
+        .tag-new { background: #e8f5e9; color: #2e7d32; }
+        .tag-free { background: #fff3e0; color: #f57c00; }
+        .tag-official { background: #e3f2fd; color: #1976d2; }
+        .api-pricing {
+            background: #f8f9fa; padding: 12px; border-radius: 10px; margin-bottom: 15px;
+        }
+        .pricing-row {
+            display: flex; justify-content: space-between;
+            font-size: 0.85rem; margin-bottom: 8px;
+        }
+        .price-value { font-weight: bold; color: #667eea; }
+        .api-stats {
+            display: flex; justify-content: space-between;
+            padding: 12px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 15px;
+        }
+        .stat-item-small { text-align: center; }
+        .stat-value-small { font-size: 0.95rem; font-weight: bold; color: #333; }
+        .stat-label-small { font-size: 0.75rem; color: #999; }
+        .api-actions { display: flex; gap: 10px; }
+        .btn-use {
+            flex: 1; padding: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; border-radius: 10px;
+            font-weight: bold; cursor: pointer;
+        }
+        .btn-detail {
+            padding: 10px 20px; background: #f8f9fa;
+            color: #667eea; border: 2px solid #667eea;
+            border-radius: 10px; font-weight: bold; cursor: pointer;
+        }
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; padding: 10px 0;
+            display: flex; justify-content: space-around;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column;
+            align-items: center; gap: 5px;
+            cursor: pointer;
+        }
+        .nav-item.active { color: #667eea; }
+        .nav-icon { font-size: 1.4rem; }
+        .nav-label { font-size: 0.75rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <div class="logo-text">
+                <h1>API 超能力</h1>
+                <p>超能力工场</p>
+            </div>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="🔍 搜索 API 超能力...">
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="filter-bar">
+            <div class="filter-row">
+                <div class="filter-label">⚡ 分类</div>
+                <button class="filter-btn active">全部</button>
+                <button class="filter-btn">AI 超能力</button>
+                <button class="filter-btn">创意工具</button>
+                <button class="filter-btn">生活服务</button>
+                <button class="filter-btn">娱乐搞笑</button>
+                <button class="filter-btn">学习教育</button>
+                <button class="filter-btn">商业办公</button>
+            </div>
+            <div class="filter-row">
+                <div class="filter-label">💰 价格</div>
+                <button class="filter-btn active">全部</button>
+                <button class="filter-btn">免费</button>
+                <button class="filter-btn">¥0.01 以下</button>
+                <button class="filter-btn">¥0.01-0.05</button>
+                <button class="filter-btn">¥0.05 以上</button>
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stats-left">
+                <div class="stat-item">
+                    <span class="stat-value">234</span>
+                    <span class="stat-label">个 API</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">52.3w</span>
+                    <span class="stat-label">今日调用</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">1,234</span>
+                    <span class="stat-label">位创作者</span>
+                </div>
+            </div>
+            <select style="padding:8px 15px;border-radius:10px;border:2px solid #e0e0e0;">
+                <option>🔥 综合排序</option>
+                <option>⭐ 评分最高</option>
+                <option>📈 调用最多</option>
+                <option>💰 收入最高</option>
+                <option>🆕 最新发布</option>
+            </select>
+        </div>
+        
+        <div class="api-grid">
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-1">💌</div>
+                    <div>
+                        <h3 class="api-card-title">情书生成器 Pro</h3>
+                        <p class="api-card-author">情感科技工作室</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">调用豆包 AI，支持 10 种风格（文艺/幽默/深情/古风等），帮你写感动 TA 的情书。</p>
+                <div class="api-tags">
+                    <span class="tag tag-hot">🔥 热门</span>
+                    <span class="tag tag-official">✅ 官方认证</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>文本生成</span><span class="price-value">¥0.01/次</span></div>
+                    <div class="pricing-row"><span>带语音版</span><span class="price-value">¥0.02/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">52.3w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.9</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥5,230</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-2">🎨</div>
+                    <div>
+                        <h3 class="api-card-title">AI 头像生成</h3>
+                        <p class="api-card-author">创意无限</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">调用 Stable Diffusion，生成专属艺术头像，支持动漫/写实/油画/水彩等 20+ 风格。</p>
+                <div class="api-tags">
+                    <span class="tag tag-hot">🔥 热门</span>
+                    <span class="tag tag-official">✅ 官方认证</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>标准版</span><span class="price-value">¥0.05/次</span></div>
+                    <div class="pricing-row"><span>高清版</span><span class="price-value">¥0.10/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">38.7w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.8</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥19,350</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-3">🍜</div>
+                    <div>
+                        <h3 class="api-card-title">今天吃什么</h3>
+                        <p class="api-card-author">选择困难症拯救者</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">高德地图 API + 随机算法，根据你的位置和口味偏好，推荐周边美食餐厅。</p>
+                <div class="api-tags">
+                    <span class="tag tag-free">🆓 免费试用</span>
+                    <span class="tag tag-official">✅ 官方认证</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>前 3 次</span><span class="price-value">免费</span></div>
+                    <div class="pricing-row"><span>之后</span><span class="price-value">¥0.005/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">21.5w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.7</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥1,075</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-4">🌤️</div>
+                    <div>
+                        <h3 class="api-card-title">天气预报助手</h3>
+                        <p class="api-card-author">天气达人</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">精准天气预报，支持未来 7 天预测，穿衣建议，紫外线指数，空气质量等。</p>
+                <div class="api-tags">
+                    <span class="tag tag-new">🆕 新品</span>
+                    <span class="tag tag-official">✅ 官方认证</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>基础版</span><span class="price-value">¥0.003/次</span></div>
+                    <div class="pricing-row"><span>专业版</span><span class="price-value">¥0.008/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">15.2w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.6</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥760</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-5">🌐</div>
+                    <div>
+                        <h3 class="api-card-title">AI 翻译官</h3>
+                        <p class="api-card-author">语言大师</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">支持 50+ 语种互译，调用豆包 AI，翻译准确率高，支持文言文/网络用语。</p>
+                <div class="api-tags">
+                    <span class="tag tag-official">✅ 官方认证</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>文本翻译</span><span class="price-value">¥0.006/次</span></div>
+                    <div class="pricing-row"><span>语音翻译</span><span class="price-value">¥0.015/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">28.9w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.8</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥1,734</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-card-icon icon-6">⭐</div>
+                    <div>
+                        <h3 class="api-card-title">星座运势</h3>
+                        <p class="api-card-author">星座占卜师</p>
+                    </div>
+                </div>
+                <p class="api-card-desc">每日/每周/每月星座运势，爱情/事业/健康指数，幸运数字和颜色。</p>
+                <div class="api-tags">
+                    <span class="tag tag-hot">🔥 热门</span>
+                    <span class="tag tag-new">🆕 新品</span>
+                </div>
+                <div class="api-pricing">
+                    <div class="pricing-row"><span>每日运势</span><span class="price-value">¥0.002/次</span></div>
+                    <div class="pricing-row"><span>详细解读</span><span class="price-value">¥0.01/次</span></div>
+                </div>
+                <div class="api-stats">
+                    <div class="stat-item-small"><div class="stat-value-small">19.8w</div><div class="stat-label-small">调用</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">⭐4.5</div><div class="stat-label-small">评分</div></div>
+                    <div class="stat-item-small"><div class="stat-value-small">¥594</div><div class="stat-label-small">月收入</div></div>
+                </div>
+                <div class="api-actions">
+                    <button class="btn-use">立即使用</button>
+                    <button class="btn-detail">详情</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="load-more" style="text-align:center;padding:30px;margin-top:20px;">
+            <button style="padding:12px 40px;background:white;color:#667eea;border:2px solid #667eea;border-radius:25px;font-weight:bold;cursor:pointer;">加载更多</button>
+        </div>
+    </div>
+    
+    <nav class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">市场</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📦</div>
+            <div class="nav-label">我的作品</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">💰</div>
+            <div class="nav-label">收益</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">我的</div>
+        </div>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙华·灵境向导 | 情绪路线</title>
+    <script src="https://webapi.amap.com/maps?v=2.0&key=03e7166e1e73fbe7d922efa31319be77"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, sans-serif;
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe8d4 50%, #ffd4b8 100%);
+            color: #3a2c2a;
+            padding-bottom: 30px;
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255,255,255,0.95);
+            padding: 24px 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(232,122,93,0.08);
+            border-radius: 0 0 32px 32px;
+            position: relative;
+        }
+        header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p { font-size: 0.8rem; color: #a28c7c; margin-top: 8px; }
+        .back-btn {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(249,181,114,0.35);
+        }
+        .input-section { padding: 24px 20px; }
+        .emotion-section-title {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #b3704b;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .emotion-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .emotion-btn {
+            background: linear-gradient(145deg, #ffffff, #fff9f5);
+            border: 2px solid #ffe8d4;
+            padding: 16px 12px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(232,122,93,0.06);
+            transition: all 0.3s;
+            cursor: pointer;
+            color: #5a4a42;
+        }
+        .emotion-btn .emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+        .emotion-btn .label { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+        .emotion-btn .desc { font-size: 0.75rem; color: #a28c7c; display: block; }
+        .emotion-btn.active {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            box-shadow: 0 8px 24px rgba(249,181,114,0.4);
+            border-color: transparent;
+            transform: translateY(-4px);
+        }
+        .emotion-btn.active .desc { color: rgba(255,255,255,0.95); }
+        #generateBtn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 32px;
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(249,181,114,0.3);
+            transition: all 0.3s;
+        }
+        #generateBtn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,181,114,0.4); }
+        
+        /* 路线展示区 */
+        .route-display { display: none; padding: 0 20px 30px; }
+        .route-header {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .route-header h2 { font-size: 1.5rem; color: #E87A5D; margin-bottom: 10px; }
+        .route-header p { color: #a28c7c; font-size: 0.9rem; margin-bottom: 15px; }
+        .stats { display: flex; gap: 20px; font-size: 0.85rem; color: #666; flex-wrap: wrap; }
+        .stats span { background: #fff5eb; padding: 6px 12px; border-radius: 12px; }
+        
+        /* 地图容器 */
+        #mapContainer {
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        
+        /* 景点卡片 */
+        .spot-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-left: 5px solid #F9B572;
+        }
+        .spot-card h3 { font-size: 1.2rem; color: #E87A5D; margin-bottom: 8px; }
+        .spot-card .slogan { font-size: 0.9rem; color: #aa8c7e; font-style: italic; margin-bottom: 6px; }
+        .spot-card .desc { font-size: 0.88rem; color: #777; margin-bottom: 12px; line-height: 1.6; }
+        .spot-card .info { display: flex; gap: 15px; font-size: 0.85rem; color: #999; margin-bottom: 12px; }
+        .spot-card button.go-amap {
+            background: #F9B572;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(249,181,114,0.3);
+            transition: 0.3s;
+        }
+        .spot-card button.go-amap:hover { background: #E87A5D; }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <button class="back-btn" onclick="window.location.href='index.html'">← 返回首页</button>
+    <h1>🐉 龙华·灵境向导</h1>
+    <p>简单版 · 点击生成路线</p>
+</header>
+
+<div class="input-section">
+    <div class="emotion-section-title">💭 今天是什么心情？</div>
+    <div class="emotion-buttons">
+        <button class="emotion-btn" data-emotion="sad">
+            <span class="emoji">😔</span>
+            <span class="label">EMO 求治愈</span>
+            <span class="desc">难过/压力大</span>
+        </button>
+        <button class="emotion-btn" data-emotion="relax">
+            <span class="emoji">😌</span>
+            <span class="label">一个人散心</span>
+            <span class="desc">静静/放空</span>
+        </button>
+        <button class="emotion-btn" data-emotion="photo">
+            <span class="emoji">📸</span>
+            <span class="label">想出片打卡</span>
+            <span class="desc">拍照/发圈</span>
+        </button>
+        <button class="emotion-btn" data-emotion="social">
+            <span class="emoji">👫</span>
+            <span class="label">朋友聚会</span>
+            <span class="desc">干饭/聊天</span>
+        </button>
+        <button class="emotion-btn" data-emotion="date">
+            <span class="emoji">💕</span>
+            <span class="label">约会谈恋爱</span>
+            <span class="desc">浪漫/甜蜜</span>
+        </button>
+        <button class="emotion-btn" data-emotion="family">
+            <span class="emoji">👨‍👩‍👧‍👦</span>
+            <span class="label">带娃遛全家</span>
+            <span class="desc">亲子/全家</span>
+        </button>
+    </div>
+    <button id="generateBtn">✨ 生成我的情绪路线</button>
+</div>
+
+<div class="route-display" id="routeDisplay">
+    <div class="route-header">
+        <h2 id="routeTheme">自我疗愈之旅</h2>
+        <p id="emotionMatch">精选 6 个目的地</p>
+        <div class="stats">
+            <span>📍 <span id="totalPoints">0</span>个景点</span>
+            <span>⏱️ <span id="totalTime">0</span>小时</span>
+            <span>💰 <span id="totalCost">0</span>元</span>
+        </div>
+    </div>
+    <div id="mapContainer"></div>
+    <div id="spotList"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// 景点数据：名称 + 标语 + 说明 + 坐标 + 时间 + 费用
+const SPOT_DATA = {
+    sad: [
+        {name:"龙华寺", slogan:"一寺清幽，抚平世间浮躁", info:"千年古刹，听钟声静心。这里的猫比人更懂治愈力", lat:31.180147, lng:121.444807, time:60, cost:0},
+        {name:"塔影空间", slogan:"光影温柔，治愈所有疲惫", info:"安静角落，一杯咖啡发呆，看书写字都好看", lat:31.178943, lng:121.446231, time:90, cost:38},
+        {name:"西岸滨江", slogan:"看着日落慢慢呼吸", info:"难过也是风景，江风带走烦恼", lat:31.175234, lng:121.448765, time:60, cost:25},
+        {name:"龙华烈士陵园", slogan:"庄严肃穆，思考人生", info:"缅怀先烈，珍惜当下", lat:31.179532, lng:121.443876, time:30, cost:0},
+        {name:"江边长椅", slogan:"一个人听歌看江", info:"让思绪随风飘荡", lat:31.175000, lng:121.449000, time:30, cost:0},
+        {name:"老上海茶馆", slogan:"听评弹，品茶", info:"时光慢下来，心也静了", lat:31.179000, lng:121.445000, time:45, cost:40}
+    ],
+    relax: [
+        {name:"塔影空间", slogan:"窗边发呆，一下午过去了", info:"看书喝茶，享受慢时光", lat:31.178943, lng:121.446231, time:120, cost:38},
+        {name:"龙华寺", slogan:"听听钟声，心就静了", info:"古刹禅意，远离喧嚣", lat:31.180147, lng:121.444807, time:45, cost:0},
+        {name:"龙美术馆", slogan:"工业风艺术空间", info:"一个人看展，与艺术对话", lat:31.177234, lng:121.449123, time:90, cost:80},
+        {name:"单向空间书店", slogan:"选一本好书", info:"静静阅读，充实内心", lat:31.176500, lng:121.447500, time:60, cost:0},
+        {name:"西岸梦工厂", slogan:"水泥厂改造", info:"探索工业遗迹，感受历史", lat:31.172000, lng:121.460000, time:45, cost:0},
+        {name:"江边步道", slogan:"一个人慢慢走", info:"思绪飘荡，享受孤独", lat:31.174500, lng:121.449500, time:30, cost:0}
+    ],
+    photo: [
+        {name:"塔影空间", slogan:"水下倒影，刷爆朋友圈", info:"怎么拍都好看", lat:31.178943, lng:121.446231, time:60, cost:38},
+        {name:"龙美术馆", slogan:"工业风背景", info:"怎么拍都高级", lat:31.177234, lng:121.449123, time:90, cost:80},
+        {name:"龙华塔", slogan:"千年古塔", info:"仰拍震撼，历史感满满", lat:31.180247, lng:121.444907, time:30, cost:20},
+        {name:"龙华寺红墙", slogan:"故宫同款红墙", info:"汉服绝佳拍照地", lat:31.180100, lng:121.444850, time:30, cost:0},
+        {name:"西岸滨江栈道", slogan:"江景 + 日落", info:"逆光剪影绝美", lat:31.175234, lng:121.448765, time:45, cost:0},
+        {name:"西岸美术馆", slogan:"白色建筑", info:"极简风，黑白滤镜", lat:31.176543, lng:121.447654, time:60, cost:60}
+    ],
+    social: [
+        {name:"龙华老街", slogan:"小吃聚集地", info:"边吃边聊，热闹非凡", lat:31.181234, lng:121.443567, time:60, cost:50},
+        {name:"塔影空间", slogan:"下午茶聊天", info:"环境满分，适合聚会", lat:31.178943, lng:121.446231, time:90, cost:68},
+        {name:"龙美术馆", slogan:"一起看展", info:"接受艺术熏陶", lat:31.177234, lng:121.449123, time:90, cost:80},
+        {name:"精酿酒吧", slogan:"聊天喝酒", info:"氛围好，放松自在", lat:31.172500, lng:121.460500, time:90, cost:60},
+        {name:"烧烤店", slogan:"边吃边聊", info:"气氛热烈，痛快", lat:31.181000, lng:121.444000, time:90, cost:100},
+        {name:"密室逃脱", slogan:"团队协作", info:"刺激有趣，增进感情", lat:31.179500, lng:121.446500, time:90, cost:120}
+    ],
+    date: [
+        {name:"塔影空间", slogan:"倒影咖啡，浪漫满分", info:"约会圣地", lat:31.178943, lng:121.446231, time:90, cost:88},
+        {name:"西岸滨江", slogan:"夕阳 + 江风", info:"告白圣地，牵手漫步", lat:31.175234, lng:121.448765, time:60, cost:30},
+        {name:"龙华寺", slogan:"一起祈福", info:"保佑爱情长久", lat:31.180147, lng:121.444807, time:45, cost:0},
+        {name:"龙美术馆", slogan:"手牵手看展", info:"艺术约会，提升品味", lat:31.177234, lng:121.449123, time:90, cost:80},
+        {name:"黄昏观景点", slogan:"牵手看日落", info:"拍照拥抱，浪漫时刻", lat:31.175500, lng:121.448500, time:30, cost:0},
+        {name:"法式餐厅", slogan:"烛光晚餐", info:"浪漫氛围，难忘夜晚", lat:31.176000, lng:121.448000, time:90, cost:200}
+    ],
+    family: [
+        {name:"龙华烈士陵园", slogan:"爱国教育", info:"带孩子了解历史", lat:31.179532, lng:121.443876, time:45, cost:0},
+        {name:"西岸滨江草坪", slogan:"孩子奔跑", info:"全家野餐，享受天伦", lat:31.175234, lng:121.448765, time:90, cost:0},
+        {name:"龙美术馆", slogan:"亲子看展", info:"艺术教育，从小培养", lat:31.177234, lng:121.449123, time:60, cost:40},
+        {name:"龙华寺", slogan:"带孩子祈福", info:"感受传统文化", lat:31.180147, lng:121.444807, time:45, cost:0},
+        {name:"西岸梦工厂", slogan:"工业遗迹", info:"科普教育，开拓视野", lat:31.172000, lng:121.460000, time:60, cost:0},
+        {name:"江边步道", slogan:"全家散步", info:"享受天伦之乐", lat:31.174500, lng:121.449500, time:45, cost:0}
+    ]
+};
+
+// 情绪名称映射
+const EMOTION_NAMES = {
+    sad:'自我疗愈之旅', relax:'一个人散心', photo:'出片打卡之旅',
+    social:'朋友聚会', date:'浪漫约会', family:'亲子全家游'
+};
+
+let map = null;
+let markerArr = [];
+let selectedEmotion = null;
+
+// 初始化地图（页面加载时就初始化）
+function initMap() {
+    if (map) return;
+    map = new AMap.Map("mapContainer", {
+        zoom: 14,
+        center: [121.445, 31.180],
+        mapStyle: "amap://styles/light"
+    });
+}
+
+// 清空旧标记
+function clearAllMarker() {
+    if (!map) return;
+    markerArr.forEach(marker => map.remove(marker));
+    markerArr = [];
+}
+
+// 绑定情绪按钮点击
+document.querySelectorAll('.emotion-btn').forEach(btn => {
+    btn.onclick = function() {
+        document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        selectedEmotion = this.dataset.emotion;
+        showToast('已选择：' + this.querySelector('.label').textContent);
+    };
+});
+
+// 生成路线
+document.getElementById('generateBtn').onclick = function() {
+    if (!selectedEmotion) {
+        showToast('请先选择一个心情');
+        return;
+    }
+    
+    const spots = SPOT_DATA[selectedEmotion] || [];
+    if (spots.length === 0) {
+        showToast('暂无该心情的路线');
+        return;
+    }
+    
+    // 初始化地图
+    initMap();
+    
+    // 清空旧标记
+    clearAllMarker();
+    
+    // 计算统计
+    const totalTime = spots.reduce((sum, p) => sum + p.time, 0);
+    const totalCost = spots.reduce((sum, p) => sum + p.cost, 0);
+    
+    // 更新头部信息
+    document.getElementById('routeTheme').textContent = EMOTION_NAMES[selectedEmotion] || '心情之旅';
+    document.getElementById('emotionMatch').textContent = '💡 精选' + spots.length + '个目的地';
+    document.getElementById('totalPoints').textContent = spots.length;
+    document.getElementById('totalTime').textContent = Math.round(totalTime / 60);
+    document.getElementById('totalCost').textContent = totalCost;
+    
+    // 渲染地图标记和景点卡片
+    let listHtml = '';
+    spots.forEach((spot, idx) => {
+        // 添加地图标记
+        const marker = new AMap.Marker({
+            position: [spot.lng, spot.lat],
+            title: spot.name,
+            map: map
+        });
+        markerArr.push(marker);
+        
+        // 生成卡片 HTML
+        listHtml += `
+            <div class="spot-card">
+                <h3>${idx + 1}. ${spot.name}</h3>
+                <p class="slogan">${spot.slogan}</p>
+                <p class="desc">${spot.info}</p>
+                <div class="info">
+                    <span>⏱️ ${spot.time}分钟</span>
+                    <span>💰 ${spot.cost === 0 ? '免费' : spot.cost + '元'}</span>
+                </div>
+                <button class="go-amap" onclick="jumpToAmap(${spot.lat},${spot.lng},'${spot.name}')">🗺️ 导航前往</button>
+            </div>
+        `;
+    });
+    
+    // 更新卡片列表
+    document.getElementById('spotList').innerHTML = listHtml;
+    
+    // 自适应地图视野
+    if (markerArr.length > 0) {
+        map.setFitView(markerArr);
+    }
+    
+    // 显示路线区域
+    document.getElementById('routeDisplay').style.display = 'block';
+    document.getElementById('routeDisplay').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    showToast('✅ 路线生成成功');
+};
+
+// 跳转高德导航
+function jumpToAmap(lat, lng, name) {
+    const url = `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(name)}&mode=walk`;
+    window.open(url, '_blank');
+}
+
+// Toast 提示
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 2500);
+}
+
+// 页面加载时初始化地图
+window.onload = function() {
+    initMap();
+    showToast('🐉 欢迎来到龙华·灵境向导！');
+};
+</script>
+</body>
+</html>

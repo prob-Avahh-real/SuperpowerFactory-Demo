@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青年就业 - 龙华路灵境向导</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #E87A5D; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: #666; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(249,181,114,0.15); color: #E87A5D; }
+        .my-btn { background: linear-gradient(135deg, #F9B572, #E87A5D); color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(249,181,114,0.3); transition: all 0.3s ease; }
+        .hero { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 40px 20px; text-align: center; }
+        .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+        .hero p { opacity: 0.9; }
+        .jobs-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .job-card { background: white; border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 4px solid #f5576c; }
+        .job-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .job-title { font-size: 1.3rem; color: #f5576c; margin-bottom: 10px; }
+        .job-desc { color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .job-meta { display: flex; gap: 20px; color: #999; font-size: 0.9rem; margin-bottom: 15px; flex-wrap: wrap; }
+        .job-btn { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border: none; padding: 10px 25px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .job-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(245,87,108,0.4); }
+        .contact-box { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px; border-left: 3px solid #f5576c; }
+        .contact-box p { font-size: 0.95rem; color: #f5576c; font-weight: 600; margin: 5px 0; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 10px 0; display: flex; justify-content: space-around; box-shadow: 0 -2px 8px rgba(0,0,0,0.08); }
+        .bottom-nav a { text-decoration: none; color: #666; text-align: center; font-size: 0.75rem; padding: 6px 10px; border-radius: 10px; }
+        .bottom-nav a:hover, .bottom-nav a.active { color: #E87A5D; background: rgba(249,181,114,0.15); }
+        .bottom-nav .icon { font-size: 1.5rem; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">🐉 龙华路灵境向导</div>
+        <div class="nav-links">
+            <a href="index.html">🏠 首页</a>
+            <a href="business-pro-rich-routes.html">🗺️ 路线</a>
+            <a href="longhua-story.html">📖 故事</a>
+            <a href="community-events.html">🎉 活动</a>
+            <a href="youth-jobs.html" class="active">💼 就业</a>
+        </div>
+        <a href="profile.html" class="my-btn">👤 我的</a>
+    </nav>
+    
+    <section class="hero">
+        <h1>💼 青年就业</h1>
+        <p>创业补贴、人才公寓、就业培训，助力青年发展</p>
+    </section>
+    
+    <div class="jobs-container">
+        <div class="job-card">
+            <div class="job-icon">💰</div>
+            <h3 class="job-title">创业补贴 - 最高 50 万</h3>
+            <p class="job-desc">龙华区为青年创业者提供最高 50 万元的创业补贴，涵盖场地租金、设备采购、人员工资等。符合条件的大学生、海归人才可申请。</p>
+            <div class="job-meta">
+                <span>📋 申请条件：35 岁以下</span>
+                <span>💵 补贴金额：10-50 万</span>
+                <span>⏰ 申请时间：全年受理</span>
+            </div>
+            <button class="job-btn">立即申请</button>
+            <div class="contact-box">
+                <p>📞 创业咨询热线：021-6456 7890</p>
+                <p>📍 服务地址：龙华区行政服务中心 3 楼</p>
+            </div>
+        </div>
+        
+        <div class="job-card">
+            <div class="job-icon">🏠</div>
+            <h3 class="job-title">人才公寓 - 优惠入住</h3>
+            <p class="job-desc">龙华人才公寓提供优惠租金，配套完善。单人间、双人间、家庭套房多种选择。优先面向重点企业、高层次人才。</p>
+            <div class="job-meta">
+                <span>🏢 房源数量：500+ 套</span>
+                <span>💰 租金优惠：市场价 7 折</span>
+                <span>🚌 交通便利：近地铁站</span>
+            </div>
+            <button class="job-btn">查看房源</button>
+            <div class="contact-box">
+                <p>📞 公寓咨询热线：021-6456 7891</p>
+                <p>📍 公寓地址：龙华大道 888 号</p>
+            </div>
+        </div>
+        
+        <div class="job-card">
+            <div class="job-icon">📚</div>
+            <h3 class="job-title">就业培训 - 技能提升</h3>
+            <p class="job-desc">免费职业技能培训课程，涵盖 IT 技术、数字营销、设计创意、管理技能等。结业后推荐就业，优秀学员可获得企业直录机会。</p>
+            <div class="job-meta">
+                <span>🎯 培训课程：20+ 种类</span>
+                <span>⏱️ 培训周期：1-3 个月</span>
+                <span>✅ 结业证书：官方认证</span>
+            </div>
+            <button class="job-btn">报名培训</button>
+            <div class="contact-box">
+                <p>📞 培训咨询热线：021-6456 7892</p>
+                <p>📍 培训地址：龙华职业培训中心</p>
+            </div>
+        </div>
+        
+        <div class="job-card">
+            <div class="job-icon">🏢</div>
+            <h3 class="job-title">企业招聘 - 优质岗位</h3>
+            <p class="job-desc">汇聚龙华区优质企业招聘信息，涵盖 AI 科技、文化创意、金融服务、医疗健康等多个行业。职位包括技术、产品、运营、设计等。</p>
+            <div class="job-meta">
+                <span>🏆 合作企业：200+ 家</span>
+                <span>💼 在招职位：500+ 个</span>
+                <span>🎓 学历要求：大专及以上</span>
+            </div>
+            <button class="job-btn">查看职位</button>
+            <div class="contact-box">
+                <p>📞 招聘咨询热线：021-6456 7893</p>
+                <p>📧 简历投递：jobs@longhua.gov.cn</p>
+            </div>
+        </div>
+        
+        <div class="job-card">
+            <div class="job-icon">📋</div>
+            <h3 class="job-title">政策咨询 - 一对一服务</h3>
+            <p class="job-desc">专业政策顾问提供一对一咨询服务，解答就业创业相关政策问题。包括补贴政策、落户政策、税收优惠等。</p>
+            <div class="job-meta">
+                <span>👨‍💼 顾问团队：专业资质</span>
+                <span>⏰ 服务时间：工作日 9:00-17:00</span>
+                <span>💬 服务方式：线上 + 线下</span>
+            </div>
+            <button class="job-btn">预约咨询</button>
+            <div class="contact-box">
+                <p>📞 政策咨询热线：021-6456 7894</p>
+                <p>💬 微信客服：longhua_job</p>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="bottom-nav">
+        <a href="index.html"><span class="icon">🏠</span>首页</a>
+        <a href="business-pro-rich-routes.html"><span class="icon">🗺️</span>路线</a>
+        <a href="longhua-story.html"><span class="icon">📖</span>故事</a>
+        <a href="community-events.html"><span class="icon">🎉</span>活动</a>
+        <a href="youth-jobs.html" class="active"><span class="icon">💼</span>就业</a>
+        <a href="profile.html"><span class="icon">👤</span>我的</a>
+    </nav>
+</body>
+</html>

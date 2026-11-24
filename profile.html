@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 - 龙华路灵境向导</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #E87A5D; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: #666; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(249,181,114,0.15); color: #E87A5D; }
+        .my-btn { background: linear-gradient(135deg, #F9B572, #E87A5D); color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(249,181,114,0.3); transition: all 0.3s ease; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; background: white; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .user-name { font-size: 1.5rem; margin-bottom: 5px; }
+        .user-level { opacity: 0.9; font-size: 0.95rem; }
+        .profile-container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .profile-card { background: white; border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .card-title { font-size: 1.3rem; color: #667eea; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #666; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; }
+        .form-group input:focus, .form-group select:focus { border-color: #667eea; outline: none; }
+        .save-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 12px 30px; border-radius: 20px; cursor: pointer; font-weight: 600; width: 100%; }
+        .save-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-item { text-align: center; padding: 20px; background: #f8f9fa; border-radius: 15px; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: #667eea; }
+        .stat-label { color: #999; font-size: 0.9rem; margin-top: 5px; }
+        .menu-list { list-style: none; }
+        .menu-item { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item span { color: #555; }
+        .menu-item a { color: #667eea; text-decoration: none; }
+        .ideal-cat-section { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 24px; padding: 30px 20px; margin: 30px auto; max-width: 800px; }
+        .cat-avatar { width: 80px; height: 80px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 4px 15px rgba(102,126,234,0.4); margin: 0 auto 15px; }
+        .cat-card { background: white; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border-top: 4px solid #667eea; padding: 30px 20px; }
+        .cat-title { text-align: center; font-size: 1.3rem; color: #667eea; margin-bottom: 20px; }
+        #chatBox { min-height: 200px; max-height: 300px; overflow-y: auto; background: #f8f9fa; border-radius: 15px; padding: 15px; margin-bottom: 15px; }
+        .user-message { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 18px; padding: 12px 16px; margin-bottom: 15px; max-width: 80%; margin-left: auto; }
+        .cat-message { background: #f3e8ff; border-radius: 18px; padding: 12px 16px; border-left: 4px solid #667eea; margin-bottom: 15px; max-width: 80%; }
+        .input-area { display: flex; gap: 10px; }
+        .cat-input { flex: 1; padding: 12px 20px; border: 2px solid #667eea; border-radius: 25px; font-size: 1rem; outline: none; }
+        .cat-input:focus { border-color: #5568d3; box-shadow: 0 0 15px rgba(102,126,234,0.3); }
+        .send-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .send-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 10px 0; display: flex; justify-content: space-around; box-shadow: 0 -2px 8px rgba(0,0,0,0.08); }
+        .bottom-nav a { text-decoration: none; color: #666; text-align: center; font-size: 0.75rem; padding: 6px 10px; border-radius: 10px; }
+        .bottom-nav a:hover, .bottom-nav a.active { color: #E87A5D; background: rgba(249,181,114,0.15); }
+        .bottom-nav .icon { font-size: 1.5rem; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">🐉 龙华路灵境向导</div>
+        <div class="nav-links">
+            <a href="index.html">🏠 首页</a>
+            <a href="business-pro-rich-routes.html">🗺️ 路线</a>
+            <a href="longhua-story.html">📖 故事</a>
+            <a href="community-events.html">🎉 活动</a>
+            <a href="youth-jobs.html">💼 就业</a>
+        </div>
+        <a href="profile.html" class="my-btn">👤 我的</a>
+    </nav>
+    
+    <section class="hero">
+        <div class="avatar">👤</div>
+        <div class="user-name">龙华探索者</div>
+        <div class="user-level">Lv.3 文化达人</div>
+    </section>
+    
+    <div class="profile-container">
+        <!-- 统计数据 -->
+        <div class="profile-card">
+            <h3 class="card-title">📊 我的数据</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">已完成路线</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">已打卡景点</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">580</div>
+                    <div class="stat-label">积分</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 许愿池（新增） -->
+        <div class="profile-card">
+            <h3 class="card-title">🌟 许愿池</h3>
+            <div id="wishesList" style="margin-bottom:15px;max-height:200px;overflow-y:auto;">
+                <!-- 许愿内容将动态加载 -->
+            </div>
+            <div class="form-group">
+                <label>写下你的心愿</label>
+                <input type="text" id="wishInput" placeholder="我想对龙华说...">
+            </div>
+            <button class="save-btn" onclick="addWish()" style="background:linear-gradient(135deg,#F9B572,#E87A5D);">🌟 投放心愿</button>
+        </div>
+        
+        <!-- 我想对龙华说（新增） -->
+        <div class="profile-card">
+            <h3 class="card-title">💬 我想对龙华说</h3>
+            <div id="feedbackList" style="margin-bottom:15px;max-height:200px;overflow-y:auto;">
+                <!-- 反馈内容将动态加载 -->
+            </div>
+            <div class="form-group">
+                <label>留下你的建议或想说的话</label>
+                <input type="text" id="feedbackInput" placeholder="对龙华的建议、祝福或想说的话...">
+            </div>
+            <button class="save-btn" onclick="addFeedback()" style="background:linear-gradient(135deg,#667eea,#764ba2);">💬 提交留言</button>
+        </div>
+        
+        <!-- 个人信息 -->
+        <div class="profile-card">
+            <h3 class="card-title">⚙️ 个人信息</h3>
+            <div class="form-group">
+                <label>昵称</label>
+                <input type="text" value="龙华探索者" id="nickname">
+            </div>
+            <div class="form-group">
+                <label>用户类型</label>
+                <select id="userType">
+                    <option value="student">大学生</option>
+                    <option value="professional">职场人士</option>
+                    <option value="entrepreneur">创业者</option>
+                    <option value="artist">文艺青年</option>
+                    <option value="foodie">美食爱好者</option>
+                    <option value="photographer">摄影爱好者</option>
+                    <option value="family">家庭游客</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <button class="save-btn" onclick="saveProfile()">💾 保存信息</button>
+        </div>
+        
+        <!-- 菜单列表 -->
+        <div class="profile-card">
+            <h3 class="card-title">📋 我的服务</h3>
+            <ul class="menu-list">
+                <li class="menu-item"><span>🗺️ 我的足迹</span><a href="#">查看 ></a></li>
+                <li class="menu-item"><span>🎫 我的门票</span><a href="#">查看 ></a></li>
+                <li class="menu-item"><span>🎁 积分商城</span><a href="#">兑换 ></a></li>
+                <li class="menu-item"><span>📢 消息通知</span><a href="#">查看 ></a></li>
+                <li class="menu-item"><span>❓ 帮助与反馈</span><a href="#">联系 ></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 理想猫对话框 -->
+    <section class="ideal-cat-section">
+        <div class="cat-avatar">🌟</div>
+        <div class="cat-card">
+            <h3 class="cat-title">🌟 理想猫 · 人生规划顾问</h3>
+            <p style="text-align:center;color:#999;margin-bottom:20px;">关于未来、理想、职业规划，都可以问我哦~</p>
+            <div id="chatBox">
+                <div class="cat-message">
+                    <p>你好呀！我是理想猫~ 🌟</p>
+                    <p>我是你的人生规划顾问，可以帮助你：</p>
+                    <p>• 规划职业发展路径</p>
+                    <p>• 制定学习和成长计划</p>
+                    <p>• 探索兴趣和潜能</p>
+                    <p>• 设定人生目标和愿景</p>
+                    <p>有什么想聊的吗？</p>
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="chatInput" class="cat-input" placeholder="和理想猫聊聊你的未来...">
+                <button onclick="sendMessage()" class="send-btn">发送</button>
+            </div>
+        </div>
+    </section>
+    
+    <nav class="bottom-nav">
+        <a href="index.html"><span class="icon">🏠</span>首页</a>
+        <a href="business-pro-rich-routes.html"><span class="icon">🗺️</span>路线</a>
+        <a href="longhua-story.html"><span class="icon">📖</span>故事</a>
+        <a href="community-events.html"><span class="icon">🎉</span>活动</a>
+        <a href="youth-jobs.html"><span class="icon">💼</span>就业</a>
+        <a href="profile.html" class="active"><span class="icon">👤</span>我的</a>
+    </nav>
+    
+    <script>
+        // 保存个人信息
+        function saveProfile() {
+            const nickname = document.getElementById('nickname').value;
+            const userType = document.getElementById('userType').value;
+            
+            localStorage.setItem('longhua_profile', JSON.stringify({ nickname, userType }));
+            
+            alert('✅ 信息已保存！');
+        }
+        
+        // 加载个人信息
+        function loadProfile() {
+            const profile = localStorage.getItem('longhua_profile');
+            if (profile) {
+                const data = JSON.parse(profile);
+                document.getElementById('nickname').value = data.nickname || '龙华探索者';
+                document.getElementById('userType').value = data.userType || 'student';
+            }
+        }
+        loadProfile();
+        
+        // === 许愿池功能 ===
+        function loadWishes() {
+            const wishes = JSON.parse(localStorage.getItem('longhua_wishes') || '[]');
+            const container = document.getElementById('wishesList');
+            if (wishes.length === 0) {
+                container.innerHTML = '<p style="color:#999;text-align:center;padding:20px;">还没有心愿，快来投下第一个心愿吧~ 🌟</p>';
+            } else {
+                container.innerHTML = wishes.map((w, i) => `
+                    <div style="padding:12px;margin-bottom:10px;background:linear-gradient(135deg,#fff5f0,#ffe8e0);border-radius:10px;border-left:3px solid #F9B572;">
+                        <p style="color:#555;margin:0;line-height:1.6;">${w.text}</p>
+                        <p style="color:#999;font-size:0.8rem;margin:5px 0 0;text-align:right;">${w.time}</p>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function addWish() {
+            const input = document.getElementById('wishInput');
+            const text = input.value.trim();
+            if (!text) {
+                alert('请先写下你的心愿~ 🌟');
+                return;
+            }
+            
+            const wishes = JSON.parse(localStorage.getItem('longhua_wishes') || '[]');
+            const now = new Date();
+            const time = now.toLocaleString('zh-CN', { hour12: false });
+            
+            wishes.unshift({ text, time });
+            if (wishes.length > 50) wishes.pop(); // 最多保存 50 条
+            
+            localStorage.setItem('longhua_wishes', JSON.stringify(wishes));
+            input.value = '';
+            loadWishes();
+            alert('✅ 心愿已投入许愿池！🌟');
+        }
+        
+        loadWishes();
+        
+        // === 我想对龙华说功能 ===
+        function loadFeedbacks() {
+            const feedbacks = JSON.parse(localStorage.getItem('longhua_feedbacks') || '[]');
+            const container = document.getElementById('feedbackList');
+            if (feedbacks.length === 0) {
+                container.innerHTML = '<p style="color:#999;text-align:center;padding:20px;">还没有留言，快来写下你想对龙华说的话吧~ 💬</p>';
+            } else {
+                container.innerHTML = feedbacks.map((f, i) => `
+                    <div style="padding:12px;margin-bottom:10px;background:linear-gradient(135deg,#f3e8ff,#e8d5ff);border-radius:10px;border-left:3px solid #667eea;">
+                        <p style="color:#555;margin:0;line-height:1.6;">${f.text}</p>
+                        <p style="color:#999;font-size:0.8rem;margin:5px 0 0;text-align:right;">${f.time}</p>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function addFeedback() {
+            const input = document.getElementById('feedbackInput');
+            const text = input.value.trim();
+            if (!text) {
+                alert('请先写下你想对龙华说的话~ 💬');
+                return;
+            }
+            
+            const feedbacks = JSON.parse(localStorage.getItem('longhua_feedbacks') || '[]');
+            const now = new Date();
+            const time = now.toLocaleString('zh-CN', { hour12: false });
+            
+            feedbacks.unshift({ text, time });
+            if (feedbacks.length > 50) feedbacks.pop(); // 最多保存 50 条
+            
+            localStorage.setItem('longhua_feedbacks', JSON.stringify(feedbacks));
+            input.value = '';
+            loadFeedbacks();
+            alert('✅ 留言已提交！感谢你对龙华的关注~ 💬');
+        }
+        
+        loadFeedbacks();
+        
+        // 理想猫知识库
+        const catKnowledge = [
+            { keywords: ['迷茫', '困惑', '不知道'], response: '迷茫是很正常的~ 🌟 每个人都会经历这个阶段。不妨先停下来，问问自己：什么让你感到快乐？什么让你有成就感？从这些问题开始，慢慢找到方向。' },
+            { keywords: ['职业', '工作', '发展'], response: '职业规划很重要！🌟 建议你：1.了解自己的兴趣和优势 2.研究行业趋势 3.设定短期和长期目标 4.持续学习提升。龙华有很多 AI 企业，如果你对科技感兴趣，这里是很好的发展平台！' },
+            { keywords: ['学习', '提升', '技能'], response: '终身学习是王道！🌟 龙华 AI 夜校提供免费课程，涵盖 AI、编程、设计等。还可以参加黑客松、技术沙龙，在实践中学习。保持好奇心，每天进步一点点！' },
+            { keywords: ['创业', '想法', '项目'], response: '创业很有挑战性！🌟 建议：1.验证市场需求 2.组建互补团队 3.寻找导师指导 4.准备充足资金。龙华有模速空间等创业孵化器，提供场地、资金、 mentorship 支持哦！' },
+            { keywords: ['压力', '焦虑', '累'], response: '辛苦了~ 🌟 记住：休息也是进步的一部分。适当放松，运动、冥想、和朋友聊天都可以缓解压力。如果压力太大，也可以找专业人士聊聊。照顾好自己，才能更好地追求理想！' },
+            { keywords: ['目标', '计划', '梦想'], response: '有目标很棒！🌟 建议用 SMART 原则：Specific（具体）、Measurable（可衡量）、Achievable（可实现）、Relevant（相关）、Time-bound（有时限）。把大目标分解成小步骤，一步步实现！' },
+            { keywords: ['兴趣', '爱好', '喜欢'], response: '兴趣是最好的老师！🌟 不要把兴趣仅仅当作业余爱好，也许它能成为你的职业方向。多尝试新事物，深入了解自己喜欢的领域，说不定会发现意想不到的机会！' }
+        ];
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const question = input.value.trim();
+            if (!question) return;
+            
+            const chatBox = document.getElementById('chatBox');
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'user-message';
+            userMsg.innerHTML = '<p style="margin:0;line-height:1.6;">' + question + '</p>';
+            chatBox.appendChild(userMsg);
+            
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            setTimeout(() => {
+                let response = '谢谢你和我说这些~ 🌟 我在这里陪着你，一起探索未来的可能性！';
+                
+                for (const item of catKnowledge) {
+                    for (const keyword of item.keywords) {
+                        if (question.includes(keyword)) {
+                            response = item.response;
+                            break;
+                        }
+                    }
+                }
+                
+                const catMsg = document.createElement('div');
+                catMsg.className = 'cat-message';
+                catMsg.innerHTML = '<p style="margin:0;line-height:1.6;">' + response + '</p>';
+                chatBox.appendChild(catMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 600);
+        }
+        
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

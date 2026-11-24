@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙华·灵境向导 - 首页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* 顶部导航栏 */
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E87A5D;
+        }
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(249,181,114,0.15);
+            color: #E87A5D;
+        }
+        .my-btn {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(249,181,114,0.3);
+            transition: all 0.3s ease;
+        }
+        .my-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(249,181,114,0.4);
+        }
+        
+        /* 主视觉区 */
+        .hero-section {
+            width: 100%;
+            height: 50vh;
+            background: linear-gradient(135deg, rgba(249,181,114,0.15) 0%, rgba(232,122,93,0.2) 100%), url('images/hero-bg.jpg') center/contain no-repeat;
+            background-size: 100% auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* 模块卡片区 */
+        .modules-section {
+            max-width: 1200px;
+            margin: -60px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+        }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 1024px) {
+            .modules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            display: block;
+        }
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .module-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .module-desc {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* 联系方式卡片 */
+        .contact-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+            border-left: 3px solid #F9B572;
+        }
+        .contact-box p {
+            font-size: 0.9rem;
+            color: #E87A5D;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+            z-index: 100;
+        }
+        .bottom-nav a {
+            text-decoration: none;
+            color: #666;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .bottom-nav a:hover, .bottom-nav a.active {
+            color: #E87A5D;
+            background: rgba(249,181,114,0.15);
+        }
+        .bottom-nav .icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="logo">🐉 龙华·灵境向导</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">🏠 首页</a>
+            <a href="business-pro-rich-routes.html">🗺️ 路线</a>
+            <a href="longhua-story.html">📖 故事</a>
+            <a href="community-events.html">🎉 活动</a>
+            <a href="youth-jobs.html">💼 就业</a>
+        </div>
+        <a href="profile.html" class="my-btn">👤 我的</a>
+    </nav>
+    
+    <!-- 主视觉区 -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">🐉 龙华·灵境向导</h1>
+            <p class="hero-subtitle">AI 情绪出行规划师 · 让每次出发都有意义</p>
+        </div>
+    </section>
+    
+    <!-- 模块卡片区 -->
+    <section class="modules-section">
+        <div class="modules-grid">
+            <!-- 情绪路线 - 点击跳转 -->
+            <a href="business-pro-rich-routes.html" class="module-card">
+                <div class="module-icon">🎭</div>
+                <h3 class="module-title">情绪路线</h3>
+                <p class="module-desc">根据你的心情，智能推荐专属情绪路线</p>
+                <div class="contact-box">
+                    <p>📞 路线咨询：021-6456 8888</p>
+                </div>
+            </a>
+            
+            <!-- 龙华故事 - 直接跳转 -->
+            <a href="longhua-story.html" class="module-card">
+                <div class="module-icon">📖</div>
+                <h3 class="module-title">龙华故事</h3>
+                <p class="module-desc">千年龙华历史故事，AI 语音播报</p>
+                <div class="contact-box">
+                    <p>📞 故事咨询：021-6456 7777</p>
+                </div>
+            </a>
+            
+            <!-- 社区活动 - 直接跳转 -->
+            <a href="community-events.html" class="module-card">
+                <div class="module-icon">🎉</div>
+                <h3 class="module-title">社区活动</h3>
+                <p class="module-desc">龙华社区活动，青年交友聚会</p>
+                <div class="contact-box">
+                    <p>📞 活动咨询：021-6456 6666</p>
+                </div>
+            </a>
+            
+            <!-- 青年就业 - 直接跳转 -->
+            <a href="youth-jobs.html" class="module-card">
+                <div class="module-icon">💼</div>
+                <h3 class="module-title">青年就业</h3>
+                <p class="module-desc">周边企业招聘，职业发展机会</p>
+                <div class="contact-box">
+                    <p>📞 就业咨询：021-6456 5555</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="active">
+            <span class="icon">🏠</span>
+            首页
+        </a>
+        <a href="business-pro-rich-routes.html">
+            <span class="icon">🗺️</span>
+            路线
+        </a>
+        <a href="longhua-story.html">
+            <span class="icon">📖</span>
+            故事
+        </a>
+        <a href="community-events.html">
+            <span class="icon">🎉</span>
+            活动
+        </a>
+        <a href="youth-jobs.html">
+            <span class="icon">💼</span>
+            就业
+        </a>
+    </nav>
+    
+    <script>
+        // 情绪路线卡片已改为直接跳转，无需展开功能
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>龙华灵境向导 - 情绪路线</title>
+<script src="https://webapi.amap.com/maps?v=2.0&key=03e7166e1e73fbe7d922efa31319be77"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f5f5f5;color:#333;padding-bottom:80px}
+.top-nav{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.1);position:sticky;top:0;z-index:100}
+.logo{font-size:1.4rem;font-weight:700;color:#E87A5D}
+.nav-links{display:flex;gap:10px}.nav-links a{text-decoration:none;color:#666;padding:8px 12px;border-radius:20px;font-size:0.85rem}
+.nav-links a.active{background:rgba(249,181,114,0.2);color:#E87A5D}
+.my-btn{background:linear-gradient(135deg,#F9B572,#E87A5D);color:#fff;padding:10px 25px;border-radius:25px;text-decoration:none;font-weight:600;font-size:0.95rem;box-shadow:0 4px 12px rgba(249,181,114,0.3);transition:all 0.3s ease}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 0;display:flex;justify-content:space-around;box-shadow:0 -2px 8px rgba(0,0,0,0.1);z-index:100}
+.bottom-nav a{text-decoration:none;color:#666;text-align:center;font-size:0.7rem;padding:5px 10px;border-radius:10px}
+.bottom-nav a.active{color:#E87A5D}.bottom-nav .icon{font-size:1.4rem;display:block;margin-bottom:2px}
+header{background:linear-gradient(135deg,#F9B572,#E87A5D);color:#fff;padding:25px 20px;text-align:center;border-radius:0 0 30px 30px;margin-bottom:20px}
+header h1{font-size:1.6rem;margin-bottom:8px}header p{font-size:0.85rem;opacity:0.95}
+.input-section{padding:20px}.emotion-title{text-align:center;font-size:0.9rem;color:#666;margin-bottom:15px}
+.emotion-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.emotion-btn{background:#fff;border:2px solid #ffe0d0;padding:15px;border-radius:20px;font-size:0.85rem;box-shadow:0 2px 8px rgba(0,0,0,0.05);cursor:pointer;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.emotion-btn .emoji{font-size:2rem}.emotion-btn .label{font-weight:600;color:#333}
+.emotion-btn.active{background:linear-gradient(135deg,#F9B572,#E87A5D);color:#fff;border-color:transparent;transform:translateY(-3px)}
+.type-selector{display:flex;gap:10px;margin-bottom:20px;justify-content:center}
+.type-btn{padding:10px 20px;border:2px solid #ffe0d0;background:#fff;border-radius:25px;cursor:pointer;font-size:0.85rem;transition:all 0.3s}
+.type-btn.active{background:#F9B572;color:#fff;border-color:#F9B572}
+#generateBtn{width:100%;padding:15px;background:linear-gradient(135deg,#F9B572,#E87A5D);color:#fff;border:none;border-radius:30px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 15px rgba(249,181,114,0.3);transition:all 0.3s}
+#generateBtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(249,181,114,0.4)}
+#mapContainer{width:calc(100% - 40px);height:300px;margin:0 20px 20px;border-radius:20px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.poi-section{padding:20px}.poi-section h2{text-align:center;font-size:1.2rem;color:#E87A5D;margin-bottom:20px}
+.poi-card{background:#fff;border-radius:15px;padding:15px;margin-bottom:12px;border-left:4px solid #F9B572;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.poi-card h3{font-size:1.1rem;margin-bottom:8px;color:#E87A5D}.poi-card .heal-text{font-size:0.85rem;color:#666;margin-bottom:10px;line-height:1.5}
+.poi-card .coupon{background:linear-gradient(135deg,#fff5f0,#ffe8e0);border:1px dashed #F9B572;padding:8px 12px;border-radius:8px;font-size:0.8rem;color:#E87A5D;margin-bottom:10px}
+.poi-card .traffic-info{background:#f8f9fa;padding:10px;border-radius:8px;margin-bottom:10px;font-size:0.75rem}
+.poi-card .traffic-item{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:#666}.poi-card .traffic-item:last-child{margin-bottom:0}
+.poi-card .actions{display:flex;gap:8px}.poi-card .action-btn{flex:1;background:linear-gradient(135deg,#F9B572,#E87A5D);color:#fff;border:none;padding:10px;border-radius:25px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.3s}
+.poi-card .action-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(249,181,114,0.3)}
+.poi-card .action-btn.secondary{background:#f5f5f5;color:#666}
+</style>
+</head>
+<body>
+<nav class="top-nav"><div class="logo">🐉 龙华灵境向导</div><div class="nav-links"><a href="index.html">🏠 首页</a><a href="business-pro-rich-routes.html" class="active">🗺️ 路线</a><a href="longhua-story.html">📖 故事</a><a href="community-events.html">🎉 活动</a><a href="youth-jobs.html">💼 就业</a></div><a href="profile.html" class="my-btn">👤 我的</a></nav>
+<header><h1>🎯 情绪路线</h1><p>AI 智能推荐专属你的治愈之旅</p></header>
+<section class="input-section">
+<div class="emotion-title">😊 你今天是什么心情？</div>
+<div class="emotion-grid">
+<button class="emotion-btn active" data-emotion="sad"><span class="emoji">😔</span><span class="label">EMO 求治愈</span></button>
+<button class="emotion-btn" data-emotion="relax"><span class="emoji">😌</span><span class="label">想一个人散心</span></button>
+<button class="emotion-btn" data-emotion="photo"><span class="emoji">📸</span><span class="label">想出片打卡</span></button>
+<button class="emotion-btn" data-emotion="social"><span class="emoji">👫</span><span class="label">朋友聚会</span></button>
+<button class="emotion-btn" data-emotion="art"><span class="emoji">🎨</span><span class="label">艺术灵感</span></button>
+<button class="emotion-btn" data-emotion="date"><span class="emoji">💕</span><span class="label">浪漫约会</span></button>
+<button class="emotion-btn" data-emotion="family"><span class="emoji">👨‍👩‍👧</span><span class="label">亲子遛娃</span></button>
+<button class="emotion-btn" data-emotion="explore"><span class="emoji">🔍</span><span class="label">秘境探索</span></button>
+<button class="emotion-btn" data-emotion="food"><span class="emoji">🍜</span><span class="label">美食探店</span></button>
+<button class="emotion-btn" data-emotion="lucky"><span class="emoji">🍀</span><span class="label">祈福求运</span></button>
+<button class="emotion-btn" data-emotion="fitness"><span class="emoji">🏃</span><span class="label">运动活力</span></button>
+<button class="emotion-btn" data-emotion="chill"><span class="emoji">🛋️</span><span class="label">躺平放松</span></button>
+</div>
+<div class="emotion-title" style="margin-top:25px">📍 想看几个地方？</div>
+<div class="type-selector">
+<button class="type-btn" data-type="short">精华版 3 个</button>
+<button class="type-btn active" data-type="medium">丰富版 6 个</button>
+<button class="type-btn" data-type="full">完整版 10 个</button>
+</div>
+<button id="generateBtn">✨ 生成我的情绪路线</button>
+</section>
+<div id="mapContainer" style="display:none"></div>
+<section class="poi-section" id="poiSection" style="display:none"><h2>🎯 推荐地点</h2><div id="poiCards"></div></section>
+<nav class="bottom-nav"><a href="index.html"><span class="icon">🏠</span>首页</a><a href="business-pro-rich-routes.html" class="active"><span class="icon">🗺️</span>路线</a><a href="longhua-story.html"><span class="icon">📖</span>故事</a><a href="community-events.html"><span class="icon">🎉</span>活动</a><a href="profile.html"><span class="icon">👤</span>我的</a></nav>
+<script>
+const ALL_POIS={sad:[{name:"龙华寺",lat:31.180147,lng:121.444807,why:"千年古刹，听钟声静心",score:"4.8",coupon:"🎫 素斋馆 8 折券",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"塔影空间",lat:31.178943,lng:121.446231,why:"安静角落，一杯咖啡发呆",score:"4.7",coupon:"🎫 拿铁立减 10 元",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸滨江",lat:31.175234,lng:121.448765,why:"看日落，难过也是风景",score:"4.9",coupon:"🎫 咖啡车买一赠一",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华烈士陵园",lat:31.179532,lng:121.443876,why:"庄严肃穆，思考人生",score:"4.6",coupon:"🎫 免费讲解",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 250 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登高望远，心情开阔",score:"4.7",coupon:"🎫 登塔 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店角落，沉浸阅读",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"滨江草坪",lat:31.175,lng:121.449,why:"躺着看云，放飞心情",score:"4.8",coupon:"🎫 野餐垫免费租",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"漫步老街，感受烟火",score:"4.5",coupon:"🎫 小吃 9 折",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"角落位置，音乐治愈",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"江边长椅",lat:31.1748,lng:121.4492,why:"听江水，放空自己",score:"4.7",coupon:"🎫 饮品 8 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 6 号口 步行 500 米"}],relax:[{name:"塔影空间",lat:31.178943,lng:121.446231,why:"百年建筑，安静发呆",score:"4.7",coupon:"🎫 咖啡 8 折",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸滨江",lat:31.175234,lng:121.448765,why:"江风拂面，独自漫步",score:"4.9",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华寺",lat:31.180147,lng:121.444807,why:"听钟声，静心冥想",score:"4.8",coupon:"🎫 素面 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店角落，沉浸书海",score:"4.6",coupon:"🎫 咖啡 + 书套餐",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"滨江草坪",lat:31.175,lng:121.449,why:"晒太阳，听音乐",score:"4.8",coupon:"🎫 野餐垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"江边长椅",lat:31.1748,lng:121.4492,why:"看江景，放空",score:"4.7",coupon:"🎫 饮品买一送一",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 6 号口 步行 500 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登高望远",score:"4.7",coupon:"🎫 门票 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"漫步老街",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"角落发呆",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"水泥风，赛博朋克",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"}],photo:[{name:"西岸大剧院",lat:31.173,lng:121.459,why:"网红打卡地",score:"4.9",coupon:"🎫 拍照 9 折",bus:"956 路 西岸大剧院站",metro:"11 号线 云锦路站 6 号口 步行 300 米"},{name:"塔影空间",lat:31.178943,lng:121.446231,why:"百年建筑超好拍",score:"4.7",coupon:"🎫 咖啡 + 拍照",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"水泥厂赛博朋克",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"古塔倒影",score:"4.7",coupon:"🎫 登塔 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"西岸滨江",lat:31.175234,lng:121.448765,why:"日落绝美",score:"4.9",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙美术馆",lat:31.174,lng:121.459,why:"工业风大片",score:"4.8",coupon:"🎫 门票 85 折",bus:"956 路 龙美术馆站",metro:"11 号线 云锦路站 5 号口 步行 350 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"老上海风情",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"复古装修",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"滨江草坪",lat:31.175,lng:121.449,why:"野餐拍照",score:"4.8",coupon:"🎫 野餐垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店文艺风",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"}],social:[{name:"西岸梦中心",lat:31.172,lng:121.46,why:"聚会圣地",score:"4.9",coupon:"🎫 团体 9 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"塔影咖啡",lat:31.178943,lng:121.446231,why:"聊天拍照",score:"4.7",coupon:"🎫 3 人套餐",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"龙华会",lat:31.18,lng:121.445,why:"购物聚餐",score:"4.6",coupon:"🎫 餐饮 85 折",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 100 米"},{name:"滨江草坪",lat:31.175,lng:121.449,why:"野餐聚会",score:"4.8",coupon:"🎫 野餐垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"角落聊天",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"漫步拍照",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"西岸滨江",lat:31.175234,lng:121.448765,why:"散步聊天",score:"4.9",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店约会",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"龙华寺",lat:31.180147,lng:121.444807,why:"祈福聚会",score:"4.8",coupon:"🎫 素斋 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"西岸大剧院",lat:31.173,lng:121.459,why:"看展聚会",score:"4.9",coupon:"🎫 团体票 8 折",bus:"956 路 西岸大剧院站",metro:"11 号线 云锦路站 6 号口 步行 300 米"}],art:[{name:"龙美术馆",lat:31.174,lng:121.459,why:"当代艺术展",score:"4.8",coupon:"🎫 门票 85 折",bus:"956 路 龙美术馆站",metro:"11 号线 云锦路站 5 号口 步行 350 米"},{name:"西岸美术馆",lat:31.1735,lng:121.4595,why:"国际大展",score:"4.9",coupon:"🎫 双人票 9 折",bus:"956 路 西岸美术馆站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"油罐艺术中心",lat:31.1725,lng:121.4605,why:"工业风艺术",score:"4.8",coupon:"🎫 展览 8 折",bus:"956 路 油罐艺术中心站",metro:"11 号线 云锦路站 6 号口 步行 500 米"},{name:"塔影空间",lat:31.178943,lng:121.446231,why:"历史建筑",score:"4.7",coupon:"🎫 咖啡 8 折",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"水泥厂改造",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"龙华寺",lat:31.180147,lng:121.444807,why:"古建艺术",score:"4.8",coupon:"🎫 素斋 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"文艺书店",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"老街风情",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"西岸大剧院",lat:31.173,lng:121.459,why:"建筑艺术",score:"4.9",coupon:"🎫 拍照 9 折",bus:"956 路 西岸大剧院站",metro:"11 号线 云锦路站 6 号口 步行 300 米"},{name:"滨江步道",lat:31.1755,lng:121.4485,why:"公共艺术",score:"4.7",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"}],date:[{name:"西岸梦中心",lat:31.172,lng:121.46,why:"浪漫约会圣地",score:"4.9",coupon:"🎫 双人餐 9 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"滨江步道",lat:31.1755,lng:121.4485,why:"牵手漫步",score:"4.7",coupon:"🎫 咖啡车买一送一",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙美术馆",lat:31.174,lng:121.459,why:"看展约会",score:"4.8",coupon:"🎫 双人票 85 折",bus:"956 路 龙美术馆站",metro:"11 号线 云锦路站 5 号口 步行 350 米"},{name:"塔影咖啡",lat:31.178943,lng:121.446231,why:"甜蜜下午茶",score:"4.7",coupon:"🎫 下午茶套餐",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸滨江",lat:31.175234,lng:121.448765,why:"日落浪漫",score:"4.9",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华寺",lat:31.180147,lng:121.444807,why:"祈福许愿",score:"4.8",coupon:"🎫 素面 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"漫步拍照",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"角落聊天",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"西岸美术馆",lat:31.1735,lng:121.4595,why:"艺术约会",score:"4.9",coupon:"🎫 双人票 9 折",bus:"956 路 西岸美术馆站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登高许愿",score:"4.7",coupon:"🎫 门票 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"}],family:[{name:"龙华寺",lat:31.180147,lng:121.444807,why:"老人祈福，孩子看猫",score:"4.8",coupon:"🎫 素斋 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"西岸滨江草坪",lat:31.175234,lng:121.448765,why:"大草坪野餐，孩子奔跑",score:"4.9",coupon:"🎫 野餐垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"儿童乐园",lat:31.174,lng:121.449,why:"滑梯 + 秋千，孩子最爱",score:"4.5",coupon:"🎫 亲子票 8 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"龙华烈士陵园",lat:31.179532,lng:121.443876,why:"爱国教育，寓教于乐",score:"4.6",coupon:"🎫 免费讲解",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 250 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登高望远",score:"4.7",coupon:"🎫 门票 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"滨江步道",lat:31.1755,lng:121.4485,why:"散步放风",score:"4.7",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"逛老街",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"休息聊天",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"开阔场地",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"龙华会",lat:31.18,lng:121.445,why:"购物餐饮",score:"4.6",coupon:"🎫 餐饮 85 折",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 100 米"}],explore:[{name:"龙华寺樱花林",lat:31.180347,lng:121.445007,why:"藏经楼后，小众秘境",score:"4.8",coupon:"🎫 赏花免费",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 350 米"},{name:"塔影空间",lat:31.178943,lng:121.446231,why:"百年建筑，故事满满",score:"4.7",coupon:"🎫 咖啡 8 折",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"水泥厂改造，赛博朋克",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"原汁原味老上海",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"滨江步道",lat:31.1755,lng:121.4485,why:"江边秘境",score:"4.7",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"古塔探秘",score:"4.7",coupon:"🎫 登塔 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店角落",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"龙美术馆",lat:31.174,lng:121.459,why:"工业风建筑",score:"4.8",coupon:"🎫 门票 85 折",bus:"956 路 龙美术馆站",metro:"11 号线 云锦路站 5 号口 步行 350 米"},{name:"油罐艺术中心",lat:31.1725,lng:121.4605,why:"油罐改造",score:"4.8",coupon:"🎫 展览 8 折",bus:"956 路 油罐艺术中心站",metro:"11 号线 云锦路站 6 号口 步行 500 米"},{name:"西岸大剧院",lat:31.173,lng:121.459,why:"网红建筑",score:"4.9",coupon:"🎫 拍照 9 折",bus:"956 路 西岸大剧院站",metro:"11 号线 云锦路站 6 号口 步行 300 米"}],food:[{name:"龙华寺素斋馆",lat:31.180147,lng:121.444807,why:"百年老字号，素鸭一绝",score:"4.8",coupon:"🎫 素斋 8 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"龙华老街小吃街",lat:31.181234,lng:121.443567,why:"生煎、小笼、葱油饼",score:"4.6",coupon:"🎫 小吃套餐 9 折",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 100 米"},{name:"塔影咖啡",lat:31.178943,lng:121.446231,why:"塔影拿铁，慕斯蛋糕",score:"4.7",coupon:"🎫 下午茶套餐",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"老字号面馆",lat:31.1805,lng:121.4445,why:"葱油拌面、大排面",score:"4.5",coupon:"🎫 面 + 饮料套餐",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 250 米"},{name:"西岸梦中心餐厅",lat:31.172,lng:121.46,why:"景观餐厅",score:"4.9",coupon:"🎫 双人餐 9 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"龙华会美食街",lat:31.18,lng:121.445,why:"各地美食",score:"4.6",coupon:"🎫 餐饮 85 折",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 100 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"手冲咖啡",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"滨江咖啡车",lat:31.1755,lng:121.4488,why:"江景咖啡",score:"4.7",coupon:"🎫 咖啡 + 点心",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"单向空间咖啡",lat:31.1765,lng:121.4475,why:"书店咖啡",score:"4.6",coupon:"🎫 咖啡 + 书套餐",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"绿地缤纷城",lat:31.178,lng:121.447,why:"美食广场",score:"4.5",coupon:"🎫 美食广场 9 折",bus:"73 路 绿地缤纷城站",metro:"11 号线 龙华站 3 号口 步行 300 米"}],lucky:[{name:"龙华寺大雄宝殿",lat:31.180147,lng:121.444807,why:"拜佛烧香许愿",score:"4.9",coupon:"🎫 香火免费",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登塔祈福，步步高升",score:"4.7",coupon:"🎫 登塔 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"},{name:"许愿池",lat:31.1801,lng:121.4448,why:"投币祈福",score:"4.6",coupon:"🎫 免费许愿",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"财神殿",lat:31.1801,lng:121.4447,why:"拜财神求财运",score:"4.7",coupon:"🎫 免费参拜",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 320 米"},{name:"观音殿",lat:31.18015,lng:121.44481,why:"求平安健康",score:"4.8",coupon:"🎫 免费参拜",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 310 米"},{name:"姻缘石",lat:31.18016,lng:121.44482,why:"求姻缘",score:"4.6",coupon:"🎫 免费许愿",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 330 米"},{name:"放生池",lat:31.18017,lng:121.44483,why:"放生祈福",score:"4.5",coupon:"🎫 免费放生",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 340 米"},{name:"钟楼",lat:31.18018,lng:121.44484,why:"敲钟祈福",score:"4.7",coupon:"🎫 敲钟体验",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 290 米"},{name:"鼓楼",lat:31.18019,lng:121.44485,why:"击鼓纳福",score:"4.6",coupon:"🎫 击鼓体验",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 295 米"},{name:"藏经楼",lat:31.180347,lng:121.445007,why:"请经书",score:"4.8",coupon:"🎫 经书免费请",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 350 米"}],fitness:[{name:"西岸滨江步道",lat:31.175234,lng:121.448765,why:"5km 专业跑道",score:"4.9",coupon:"🎫 跑步装备 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"龙华寺广场",lat:31.180147,lng:121.444807,why:"晨练圣地，太极八段锦",score:"4.7",coupon:"🎫 晨练免费",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"西岸营地",lat:31.173456,lng:121.451234,why:"飞盘羽毛球",score:"4.8",coupon:"🎫 装备租赁 8 折",bus:"956 路 西岸营地站",metro:"11 号线 云锦路站 6 号口 步行 500 米"},{name:"自行车租赁点",lat:31.175,lng:121.4485,why:"环龙华骑行 10km",score:"4.8",coupon:"🎫 租车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 350 米"},{name:"滨江草坪",lat:31.175,lng:121.449,why:"瑜伽拉伸",score:"4.8",coupon:"🎫 瑜伽垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"龙华烈士陵园",lat:31.179532,lng:121.443876,why:"环园慢跑",score:"4.6",coupon:"🎫 免费入园",bus:"73 路/956 路 龙华站",metro:"11 号线 龙华站 2 号口 步行 250 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"滑板场地",score:"4.9",coupon:"🎫 滑板体验",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"运动后休息",score:"4.6",coupon:"🎫 运动饮料 9 折",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"绿地缤纷城",lat:31.178,lng:121.447,why:"健身房",score:"4.5",coupon:"🎫 健身体验卡",bus:"73 路 绿地缤纷城站",metro:"11 号线 龙华站 3 号口 步行 300 米"},{name:"滨江健身区",lat:31.1756,lng:121.4486,why:"户外健身器材",score:"4.7",coupon:"🎫 免费使用",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 380 米"}],chill:[{name:"西岸滨江草坪",lat:31.175234,lng:121.448765,why:"晒太阳发呆看云",score:"4.9",coupon:"🎫 野餐垫免费",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"塔影空间",lat:31.178943,lng:121.446231,why:"角落位置安静发呆",score:"4.7",coupon:"🎫 咖啡 8 折",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 200 米"},{name:"龙华寺广场",lat:31.180147,lng:121.444807,why:"听钟声数鸽子",score:"4.8",coupon:"🎫 免费参观",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 300 米"},{name:"江边长椅",lat:31.175,lng:121.449,why:"坐着看江景放空",score:"4.7",coupon:"🎫 免费休息",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 450 米"},{name:"咖啡馆",lat:31.179,lng:121.446,why:"角落位置，音乐治愈",score:"4.6",coupon:"🎫 第二杯半价",bus:"73 路 龙华东路站",metro:"11 号线 龙华站 3 号口 步行 180 米"},{name:"单向空间",lat:31.1765,lng:121.4475,why:"书店角落，沉浸阅读",score:"4.6",coupon:"🎫 购书 85 折",bus:"956 路 龙华东路站",metro:"11 号线 云锦路站 3 号口 步行 350 米"},{name:"滨江步道",lat:31.1755,lng:121.4485,why:"慢走散步",score:"4.7",coupon:"🎫 咖啡车 9 折",bus:"956 路 西岸滨江站",metro:"11 号线 云锦路站 5 号口 步行 400 米"},{name:"老弄堂",lat:31.181,lng:121.443,why:"漫步老街",score:"4.5",coupon:"🎫 小吃套餐",bus:"73 路 龙华站",metro:"11 号线 龙华站 4 号口 步行 150 米"},{name:"西岸梦中心",lat:31.172,lng:121.46,why:"水泥风拍照",score:"4.9",coupon:"🎫 展览 8 折",bus:"956 路 西岸梦中心站",metro:"11 号线 云锦路站 7 号口 步行 600 米"},{name:"龙华塔",lat:31.180247,lng:121.444907,why:"登高望远",score:"4.7",coupon:"🎫 登塔 9 折",bus:"73 路/956 路 龙华寺站",metro:"11 号线 龙华站 1 号口 步行 280 米"}]};
+let map=null,selectedType="medium";
+const TYPE_CONFIG={short:{count:3},medium:{count:6},full:{count:10}};
+document.querySelectorAll(".emotion-btn").forEach(btn=>btn.onclick=function(){document.querySelectorAll(".emotion-btn").forEach(b=>b.classList.remove("active"));this.classList.add("active");});
+document.querySelectorAll(".type-btn").forEach(btn=>btn.onclick=function(){document.querySelectorAll(".type-btn").forEach(b=>b.classList.remove("active"));this.classList.add("active");selectedType=this.dataset.type;});
+document.getElementById("generateBtn").onclick=function(){
+const emotion=document.querySelector(".emotion-btn.active").dataset.emotion;
+const pois=ALL_POIS[emotion]||ALL_POIS.sad;
+const count=TYPE_CONFIG[selectedType].count;
+const selected=pois.slice(0,count);
+document.getElementById("mapContainer").style.display="block";
+initMap(selected[0].lat,selected[0].lng,selected);
+renderPOICards(selected);
+document.getElementById("poiSection").style.display="block";
+window.scrollTo({top:document.getElementById("mapContainer").offsetTop-100,behavior:"smooth"});
+};
+function renderPOICards(pois){
+const container=document.getElementById("poiCards");
+container.innerHTML="";
+pois.forEach((poi,i)=>{
+const card=document.createElement("div");
+card.className="poi-card";
+const couponText=poi.coupon||"";
+const busText=poi.bus||"公交查询中";
+const metroText=poi.metro||"地铁查询中";
+card.innerHTML="<h3>"+(i+1)+". "+poi.name+"</h3><div class=\"heal-text\">💡 "+poi.why+"</div>"+(couponText?"<div class=\"coupon\">🎫 "+couponText+"</div>":"")+"<div class=\"traffic-info\"><div class=\"traffic-item\"><span>🚌</span><span>"+busText+"</span></div><div class=\"traffic-item\"><span>🚇</span><span>"+metroText+"</span></div></div><div class=\"actions\"><button class=\"action-btn\" onclick=\"navigateToPOI("+poi.lat+","+poi.lng+",'"+poi.name+"')\">🗺️ 导航到这里</button><button class=\"action-btn secondary\" onclick=\"showCoupon('"+couponText+"','"+poi.name+"')\">🎫 领券</button></div>";
+container.appendChild(card);
+});
+}
+function navigateToPOI(lat,lng,name){
+// 使用高德地图 URI Scheme，直接打开高德地图 APP 或网页版
+// 格式：iosamap://navi?sourceApplication=应用名&dlat=纬度&dlon=经度&dev=0&m=0
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isAndroid=/Android/i.test(navigator.userAgent);
+let url='';
+if(isIOS){
+url='iosamap://navi?sourceApplication=longhua-map&dlat='+lat+'&dlon='+lng+'&dev=0&m=0&dname='+encodeURIComponent(name);
+}else if(isAndroid){
+url='androidamap://navi?sourceApplication=longhua-map&dlat='+lat+'&dlon='+lng+'&dev=0&m=0&dname='+encodeURIComponent(name);
+}else{
+// PC 端或无法判断时，使用网页版高德地图
+url='https://uri.amap.com/navigation?from=&to='+lng+','+lat+','+encodeURIComponent(name)+'&mode=drive';
+}
+window.location.href=url;
+}
+function showCoupon(coupon,name){
+if(!coupon||coupon===""){alert("😅 该地点暂无优惠券");return;}
+alert("🎉 恭喜获得 "+name+" 优惠券！\n\n"+coupon+"\n\n请在消费时向商家出示此页面");
+}
+function initMap(lat,lng,points){
+if(!window.AMap){alert("地图加载失败，请刷新页面");return;}
+if(map)map.destroy();
+map=new AMap.Map("mapContainer",{zoom:14,center:[lng,lat],mapStyle:"amap://styles/light"});
+points.forEach((p,i)=>{
+new AMap.Marker({position:[p.lng,p.lat],title:p.name,map:map,label:{content:(i+1)+". "+p.name,offset:new AMap.Pixel(0,-25)}});
+});
+if(points.length>=2){
+new AMap.Polyline({path:points.map(p=>[p.lng,p.lat]),strokeColor:"#F9B572",strokeWeight:5,strokeStyle:"dashed",map:map});
+map.setFitView();
+}
+}
+// Screen Wake Lock API - 防止路演时黑屏
+let wakeLock=null;async function requestWakeLock(){try{if('wakeLock'in navigator){wakeLock=await navigator.wakeLock.request('screen');console.log('屏幕常亮已启用');}}catch(e){console.log('Wake Lock 不支持:',e);}}requestWakeLock();
+</script>
+</body>
+</html>document.querySelectorAll(".type-btn").forEach(b=>b.classList.remove("active"));this.classList.add("active");selectedType=this.dataset.type;});
+document.getElementById("generateBtn").onclick

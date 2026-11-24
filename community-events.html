@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区活动 - 龙华路灵境向导</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #E87A5D; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: #666; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(249,181,114,0.15); color: #E87A5D; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+        .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+        .hero p { opacity: 0.9; }
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #E87A5D; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: #666; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; transition: all 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(249,181,114,0.15); color: #E87A5D; }
+        .my-btn { background: linear-gradient(135deg, #F9B572, #E87A5D); color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(249,181,114,0.3); transition: all 0.3s ease; }
+        .events-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .event-card { background: white; border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 4px solid #667eea; }
+        .event-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .event-title { font-size: 1.3rem; color: #667eea; margin-bottom: 10px; }
+        .event-desc { color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .event-meta { display: flex; gap: 20px; color: #999; font-size: 0.9rem; margin-bottom: 15px; }
+        .event-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 10px 25px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .event-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 10px 0; display: flex; justify-content: space-around; box-shadow: 0 -2px 8px rgba(0,0,0,0.08); }
+        .bottom-nav a { text-decoration: none; color: #666; text-align: center; font-size: 0.75rem; padding: 6px 10px; border-radius: 10px; }
+        .bottom-nav a:hover, .bottom-nav a.active { color: #E87A5D; background: rgba(249,181,114,0.15); }
+        .bottom-nav .icon { font-size: 1.5rem; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">🐉 龙华路灵境向导</div>
+        <div class="nav-links">
+            <a href="index.html">🏠 首页</a>
+            <a href="business-pro-rich-routes.html">🗺️ 路线</a>
+            <a href="longhua-story.html">📖 故事</a>
+            <a href="community-events.html" class="active">🎉 活动</a>
+            <a href="youth-jobs.html">💼 就业</a>
+        </div>
+        <a href="profile.html" class="my-btn">👤 我的</a>
+    </nav>
+    
+    <section class="hero">
+        <h1>🎉 社区活动</h1>
+        <p>丰富多彩的文创活动，等你来参与</p>
+    </section>
+    
+    <div class="events-container">
+        <div class="event-card">
+            <div class="event-icon">🤖</div>
+            <h3 class="event-title">AI 夜校 - 免费学习平台</h3>
+            <p class="event-desc">龙华 AI 夜校为青年提供免费学习平台，开设 AI 基础、大模型应用、Python 编程等课程。由西岸智塔企业专家授课，理论与实践相结合。</p>
+            <div class="event-meta">
+                <span>📅 每周二、四晚 19:00-21:00</span>
+                <span>📍 西岸智塔 3 楼教室</span>
+            </div>
+            <button class="event-btn">立即报名</button>
+        </div>
+        
+        <div class="event-card">
+            <div class="event-icon">💻</div>
+            <h3 class="event-title">LYCC 黑客松 - 编程马拉松</h3>
+            <p class="event-desc">龙华年度黑客松比赛，48 小时极限编程，展现创新实力。丰厚奖金 + 投资机会 + 媒体曝光，等你来挑战！</p>
+            <div class="event-meta">
+                <span>📅 每年 4 月</span>
+                <span>📍 西岸智塔会议中心</span>
+            </div>
+            <button class="event-btn">了解详情</button>
+        </div>
+        
+        <div class="event-card">
+            <div class="event-icon">🚴</div>
+            <h3 class="event-title">滨江骑行活动 - 龙华段游览</h3>
+            <p class="event-desc">周末组织滨江骑行活动，沿途欣赏黄浦江美景，感受龙华的自然风光。提供自行车租赁，专业领队带队。</p>
+            <div class="event-meta">
+                <span>📅 每周六上午 9:00</span>
+                <span>📍 滨江广场集合</span>
+            </div>
+            <button class="event-btn">报名参加</button>
+        </div>
+        
+        <div class="event-card">
+            <div class="event-icon">🎤</div>
+            <h3 class="event-title">技术沙龙 - 行业交流</h3>
+            <p class="event-desc">每月举办技术沙龙，邀请行业大咖分享前沿技术。涵盖 AI、区块链、云计算等领域，促进行业交流与合作。</p>
+            <div class="event-meta">
+                <span>📅 每月最后一个周五</span>
+                <span>📍 模速空间路演厅</span>
+            </div>
+            <button class="event-btn">查看议程</button>
+        </div>
+        
+        <div class="event-card">
+            <div class="event-icon">🎨</div>
+            <h3 class="event-title">文创市集 - 创意好物</h3>
+            <p class="event-desc">龙华文创市集汇聚本地设计师作品，手工艺品、创意文具、独立品牌应有尽有。支持原创，发现独特好物。</p>
+            <div class="event-meta">
+                <span>📅 每月第一个周末</span>
+                <span>📍 龙华老街广场</span>
+            </div>
+            <button class="event-btn">去逛逛</button>
+        </div>
+        
+        <div class="event-card">
+            <div class="event-icon">🧘</div>
+            <h3 class="event-title">瑜伽课程 - 身心健康</h3>
+            <p class="event-desc">专业瑜伽教练指导，适合各水平学员。减压放松，提升身体柔韧性，改善亚健康状态。</p>
+            <div class="event-meta">
+                <span>📅 每周三、六上午 10:00</span>
+                <span>📍 龙华体育中心</span>
+            </div>
+            <button class="event-btn">预约课程</button>
+        </div>
+    </div>
+    
+    <nav class="bottom-nav">
+        <a href="index.html"><span class="icon">🏠</span>首页</a>
+        <a href="business-pro-rich-routes.html"><span class="icon">🗺️</span>路线</a>
+        <a href="longhua-story.html"><span class="icon">📖</span>故事</a>
+        <a href="community-events.html" class="active"><span class="icon">🎉</span>活动</a>
+        <a href="youth-jobs.html"><span class="icon">💼</span>就业</a>
+        <a href="profile.html"><span class="icon">👤</span>我的</a>
+    </nav>
+</body>
+</html>

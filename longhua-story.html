@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙华故事 - 龙华路灵境向导</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        /* 顶部导航栏 */
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E87A5D;
+        }
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(249,181,114,0.15);
+            color: #E87A5D;
+        }
+        
+        /* 我的按钮 */
+        .my-btn {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(249,181,114,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        /* 主视觉区 */
+        .hero {
+            background: linear-gradient(135deg, #F9B572 0%, #E87A5D 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            opacity: 0.9;
+        }
+        
+        /* 故事板块 */
+        .story-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .story-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .story-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .story-title {
+            font-size: 1.5rem;
+            color: #E87A5D;
+            margin-bottom: 15px;
+        }
+        .story-content {
+            line-height: 1.8;
+            color: #555;
+        }
+        .story-content p {
+            margin-bottom: 15px;
+        }
+        .voice-btn {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .voice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(249,181,114,0.4);
+        }
+        .voice-btn.playing {
+            background: #E87A5D;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* 故事猫对话框 */
+        .story-cat-section {
+            background: linear-gradient(135deg, #F9B572 0%, #E87A5D 100%);
+            border-radius: 24px;
+            padding: 30px 20px;
+            margin: 30px auto;
+            max-width: 800px;
+        }
+        .cat-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 15px rgba(249,181,114,0.4);
+            margin: 0 auto 15px;
+        }
+        .cat-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-top: 4px solid #F9B572;
+            padding: 30px 20px;
+        }
+        .cat-title {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #F9B572;
+            margin-bottom: 20px;
+        }
+        #chatBox {
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .user-message {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            max-width: 80%;
+            margin-left: auto;
+        }
+        .cat-message {
+            background: #fff3e0;
+            border-radius: 18px;
+            padding: 12px 16px;
+            border-left: 4px solid #F9B572;
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .cat-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #F9B572;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .cat-input:focus {
+            border-color: #E87A5D;
+            box-shadow: 0 0 15px rgba(249,181,114,0.3);
+        }
+        .send-btn {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249,181,114,0.4);
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+        }
+        .bottom-nav a {
+            text-decoration: none;
+            color: #666;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+        }
+        .bottom-nav a:hover, .bottom-nav a.active {
+            color: #E87A5D;
+            background: rgba(249,181,114,0.15);
+        }
+        .bottom-nav .icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        /* 名人专栏样式 */
+        .famous-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #F9B572;
+        }
+        .famous-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .famous-title {
+            font-size: 1.5rem;
+            color: #E87A5D;
+        }
+        .more-btn {
+            background: linear-gradient(135deg, #F9B572, #E87A5D);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249,181,114,0.3);
+        }
+        .famous-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .famous-card {
+            background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 3px solid #F9B572;
+            transition: all 0.3s;
+        }
+        .famous-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(249,181,114,0.2);
+        }
+        .famous-card h4 {
+            color: #E87A5D;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .famous-card .era {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .famous-card p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        .hidden-content {
+            display: none;
+        }
+        .hidden-content.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 三只猫 IP 卡片 */
+        .three-cats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .cat-type-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #ffe0d0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .cat-type-card:hover {
+            border-color: #F9B572;
+            transform: translateY(-5px);
+        }
+        .cat-type-card .cat-emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .cat-type-card .cat-name {
+            font-weight: 600;
+            color: #E87A5D;
+            margin-bottom: 5px;
+        }
+        .cat-type-card .cat-desc {
+            font-size: 0.85rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="logo">🐉 龙华路灵境向导</div>
+        <div class="nav-links">
+            <a href="index.html">🏠 首页</a>
+            <a href="business-pro-rich-routes.html">🗺️ 路线</a>
+            <a href="longhua-story.html" class="active">📖 故事</a>
+            <a href="community-events.html">🎉 活动</a>
+            <a href="youth-jobs.html">💼 就业</a>
+        </div>
+        <a href="profile.html" class="my-btn">👤 我的</a>
+    </nav>
+    
+    <!-- 主视觉区 -->
+    <section class="hero">
+        <h1>📖 龙华故事</h1>
+        <p>1700 年龙华历史，听福来猫讲故事</p>
+    </section>
+    
+    <!-- 故事板块 -->
+    <div class="story-container">
+        <!-- 历史篇 -->
+        <section class="story-section" id="story1">
+            <span class="story-icon">🏯</span>
+            <h2 class="story-title">历史篇 · 千年古刹</h2>
+            <div class="story-content">
+                <p><strong>龙华古寺：</strong>建于公元 247 年（三国时期），孙权为报答母亲养育之恩而建，是上海地区历史最悠久、规模最大的古刹之一。寺内供奉弥勒佛，香火鼎盛。</p>
+                <p><strong>龙华塔：</strong>建于北宋太平兴国二年（公元 977 年），七层八角形楼阁式砖木结构，高 40.64 米。"龙华晚钟"曾是沪上八景之一，钟声悠扬，传遍十里。</p>
+            </div>
+            <button class="voice-btn" onclick="playVoice('story1')">🔊 听故事</button>
+        </section>
+        
+        <!-- 人文篇 -->
+        <section class="story-section" id="story2">
+            <span class="story-icon">🎭</span>
+            <h2 class="story-title">人文篇 · 信仰与偶像</h2>
+            <div class="story-content">
+                <p><strong>古代名人：</strong>徐光启（明代科学家，《农政全书》作者）、黄道婆（元代纺织技术革新家）、任伯年（清代画家，海派绘画代表）。</p>
+                <p><strong>龙华庙会：</strong>每年农历三月初三举办，是上海地区规模最大的传统庙会，已有数百年历史，被列入国家级非物质文化遗产。</p>
+                <p><strong>现代典范：</strong>周剑（优必选科技创始人）、徐立（商汤科技创始人）、模速空间（大模型生态社区）、龙华 AI 夜校（青年学习平台）。</p>
+            </div>
+            <button class="voice-btn" onclick="playVoice('story2')">🔊 听故事</button>
+        </section>
+        
+        <!-- 地理篇 -->
+        <section class="story-section" id="story3">
+            <span class="story-icon">🗺️</span>
+            <h2 class="story-title">地理篇 · 风水宝地</h2>
+            <div class="story-content">
+                <p><strong>地理位置：</strong>位于上海市徐汇区，黄浦江西岸，北起徐家汇，南至黄浦江，是上海中心城区的重要组成部分。</p>
+                <p><strong>交通便利：</strong>地铁 11 号线、12 号线贯穿全境，多条公交线路直达，与浦东国际机场、虹桥枢纽无缝连接。</p>
+                <p><strong>自然环境：</strong>黄浦江滨江岸线绵延数公里，龙华港、漕河泾港等水系纵横，生态环境优美。</p>
+            </div>
+            <button class="voice-btn" onclick="playVoice('story3')">🔊 听故事</button>
+        </section>
+        
+        <!-- 经济篇 -->
+        <section class="story-section" id="story4">
+            <span class="story-icon">💰</span>
+            <h2 class="story-title">经济篇 · 创新高地</h2>
+            <div class="story-content">
+                <p><strong>西岸智塔：</strong>龙华 AI 产业核心载体，汇聚阶跃星辰、商汤科技等 AI 领军企业，从业人员超过 5000 人。</p>
+                <p><strong>模速空间：</strong>上海首个大模型生态社区，提供算力、数据、场景等全方位支持，助力创业梦想。</p>
+                <p><strong>龙华 AI 夜校：</strong>为青年提供免费学习平台，开设 AI 基础、大模型应用等课程。</p>
+                <p><strong>LYCC 黑客松：</strong>每年举办龙华黑客松，吸引全国开发者参与，展现龙华的科技创新活力。</p>
+            </div>
+            <button class="voice-btn" onclick="playVoice('story4')">🔊 听故事</button>
+        </section>
+    </div>
+    
+    <!-- 名人专栏（置顶） -->
+    <div class="story-container" style="margin-top:15px;">
+        <section class="famous-section">
+            <div class="famous-header">
+                <h2 class="famous-title">🌟 人文 · 龙华名人专栏</h2>
+                <button class="more-btn" onclick="toggleMore()">更多 👇</button>
+            </div>
+            
+            <p style="color:#666;line-height:1.8;">龙华这片热土，自古以来人才辈出。从古代的科技先驱，到现代的创业领袖，他们用自己的智慧和汗水，书写了龙华的辉煌篇章。<strong style="color:#E87A5D;">（点击人名查看真实故事）</strong></p>
+            
+            <!-- 人文名人（置顶） -->
+            <h3 style="color:#E87A5D;margin:25px 0 15px;font-size:1.2rem;">📚 人文名人</h3>
+            <div class="famous-grid">
+                <div class="famous-card" onclick="window.open('person-xu-guangqi.html','_blank')" style="cursor:pointer;">
+                    <h4>徐光启</h4>
+                    <div class="era">明代 (1562-1633)</div>
+                    <p>上海徐汇人，明代著名科学家、政治家。著有《农政全书》，翻译《几何原本》，被誉为"中西文化交流第一人"。</p>
+                </div>
+                <div class="famous-card" onclick="window.open('person-huang-daopo.html','_blank')" style="cursor:pointer;">
+                    <h4>黄道婆</h4>
+                    <div class="era">元代 (约 1245-1330)</div>
+                    <p>松江府乌泥泾（今上海徐汇）人，元代纺织技术革新家。改进棉纺织技术，推广"乌泥泾被"，造福百姓。</p>
+                </div>
+                <div class="famous-card" onclick="window.open('person-ren-bonian.html','_blank')" style="cursor:pointer;">
+                    <h4>任伯年</h4>
+                    <div class="era">清代 (1840-1895)</div>
+                    <p>浙江山阴人，寓居上海。海派绘画代表人物，擅长人物、花鸟画，作品融合中西技法，影响深远。</p>
+                </div>
+            </div>
+            
+            <!-- 现代名人（默认显示） -->
+            <h3 style="color:#E87A5D;margin:25px 0 15px;font-size:1.2rem;">💼 现代创业领袖</h3>
+            <div class="famous-grid">
+                <div class="famous-card" onclick="window.open('person-zhou-jian.html','_blank')" style="cursor:pointer;">
+                    <h4>周剑</h4>
+                    <div class="era">优必选科技 创始人</div>
+                    <p>2012 年创立优必选科技，专注于智能机器人研发。公司估值超 50 亿美元，成为全球人工智能与机器人领域领军企业。</p>
+                </div>
+                <div class="famous-card" onclick="window.open('person-xu-li.html','_blank')" style="cursor:pointer;">
+                    <h4>徐立</h4>
+                    <div class="era">商汤科技 创始人</div>
+                    <p>2014 年创立商汤科技，专注于计算机视觉和深度学习。商汤是全球最具价值的 AI 独角兽之一，在龙华设立研发中心。</p>
+                </div>
+                <div class="famous-card" onclick="window.open('person-jieyue-xingchen.html','_blank')" style="cursor:pointer;">
+                    <h4>阶跃星辰 团队</h4>
+                    <div class="era">大模型 领军企业</div>
+                    <p>2023 年创立于上海，专注于通用人工智能基础模型研发。入驻西岸智塔，成为龙华 AI 产业重要力量。</p>
+                </div>
+            </div>
+            
+            <!-- 更多内容（点击"更多"后显示） -->
+            <div id="moreContent" class="hidden-content">
+                <h3 style="color:#E87A5D;margin:25px 0 15px;font-size:1.2rem;">🎨 文化艺术名人</h3>
+                <div class="famous-grid">
+                    <div class="famous-card" onclick="window.open('person-liu-haisu.html','_blank')" style="cursor:pointer;">
+                        <h4>刘海粟</h4>
+                        <div class="era">近代 (1896-1994)</div>
+                        <p>江苏武进人，中国现代美术教育奠基者。创办上海美术专科学校，首开人体写生课程，影响中国现代美术发展。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-zhang-leping.html','_blank')" style="cursor:pointer;">
+                        <h4>张乐平</h4>
+                        <div class="era">近代 (1910-1992)</div>
+                        <p>浙江海盐人，著名漫画家。创作《三毛流浪记》，被誉为"三毛之父"。长期在上海生活创作。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-ba-jin.html','_blank')" style="cursor:pointer;">
+                        <h4>巴金</h4>
+                        <div class="era">近代 (1904-2005)</div>
+                        <p>四川成都人，中国现代文学巨匠。代表作《家》《春》《秋》。曾在上海长期居住，对海派文化影响深远。</p>
+                    </div>
+                </div>
+                
+                <h3 style="color:#E87A5D;margin:25px 0 15px;font-size:1.2rem;">🔬 科技教育名人</h3>
+                <div class="famous-grid">
+                    <div class="famous-card" onclick="window.open('person-li-zhengdao.html','_blank')" style="cursor:pointer;">
+                        <h4>李政道</h4>
+                        <div class="era">诺贝尔奖得主 (1926-2024)</div>
+                        <p>江苏苏州人，物理学家。1957 年获诺贝尔物理学奖。晚年积极推动中国科技教育发展，在上海设立研究机构。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-qian-xuesen.html','_blank')" style="cursor:pointer;">
+                        <h4>钱学森</h4>
+                        <div class="era">航天之父 (1911-2009)</div>
+                        <p>浙江杭州人，空气动力学家，中国航天事业奠基人。在上海交通大学求学，对中国科技发展影响深远。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-chen-yinke.html','_blank')" style="cursor:pointer;">
+                        <h4>陈寅恪</h4>
+                        <div class="era">史学大师 (1890-1969)</div>
+                        <p>江西义宁人，历史学家、语言学家。曾在复旦大学任教，学术成就卓著，被誉为"教授中的教授"。</p>
+                    </div>
+                </div>
+                
+                <h3 style="color:#E87A5D;margin:25px 0 15px;font-size:1.2rem;">🤖 龙华 AI 新锐</h3>
+                <div class="famous-grid">
+                    <div class="famous-card" onclick="window.open('person-shangtang-team.html','_blank')" style="cursor:pointer;">
+                        <h4>商汤龙华团队</h4>
+                        <div class="era">计算机视觉</div>
+                        <p>商汤科技龙华研发中心汇聚 500+ AI 工程师，专注于计算机视觉、自动驾驶等前沿技术研发。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-mosu-space.html','_blank')" style="cursor:pointer;">
+                        <h4>模速空间 创业团队</h4>
+                        <div class="era">大模型 生态</div>
+                        <p>上海首个大模型生态社区，已入驻 100+ 大模型创业团队，涵盖医疗、金融、教育等多个领域。</p>
+                    </div>
+                    <div class="famous-card" onclick="window.open('person-ai-night-school.html','_blank')" style="cursor:pointer;">
+                        <h4>龙华 AI 夜校 讲师团</h4>
+                        <div class="era">青年 人才培养</div>
+                        <p>来自西岸智塔各企业的 AI 专家组成讲师团，为青年提供免费学习平台，已培养 1000+ AI 人才。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 三只猫 IP 专区 -->
+    <div class="story-container">
+        <section class="famous-section" style="border-left-color:#E87A5D;">
+            <h2 class="famous-title" style="text-align:center;margin-bottom:20px;">🐱 龙华三只猫 · IP 家族</h2>
+            <p style="text-align:center;color:#666;margin-bottom:25px;">三个性格迥异的猫咪 IP，讲述龙华的不同故事</p>
+            
+            <div class="three-cats-grid">
+                <div class="cat-type-card" onclick="selectCat('story')">
+                    <div class="cat-emoji">📖</div>
+                    <div class="cat-name">故事猫</div>
+                    <div class="cat-desc">讲述龙华历史</div>
+                </div>
+                <div class="cat-type-card" onclick="selectCat('healing')">
+                    <div class="cat-emoji">💕</div>
+                    <div class="cat-name">治愈猫</div>
+                    <div class="cat-desc">治愈你的心灵</div>
+                </div>
+                <div class="cat-type-card" onclick="selectCat('ideal')">
+                    <div class="cat-emoji">✨</div>
+                    <div class="cat-name">理想猫</div>
+                    <div class="cat-desc">点燃创业梦想</div>
+                </div>
+            </div>
+            
+            <div id="selectedCatContent" style="margin-top:20px;padding:20px;background:#f8f9fa;border-radius:15px;display:none;">
+                <div id="catContentInner"></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 故事猫对话框 -->
+    <section class="story-cat-section">
+        <div class="cat-avatar">📖</div>
+        <div class="cat-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+                <h3 class="cat-title" style="margin:0;">📖 福来猫 · 龙华故事助手</h3>
+                <button onclick="toggleAISettings()" style="background:none;border:2px solid #F9B572;color:#F9B572;padding:5px 12px;border-radius:15px;font-size:0.8rem;cursor:pointer;">⚙️ AI 设置</button>
+            </div>
+            
+            <!-- AI 设置面板 -->
+            <div id="aiSettings" style="display:none;background:#f8f9fa;border-radius:15px;padding:15px;margin-bottom:20px;">
+                <h4 style="color:#E87A5D;margin-bottom:10px;font-size:1rem;">🤖 AI 模式配置</h4>
+                <div style="margin-bottom:12px;">
+                    <label style="display:block;color:#666;font-size:0.85rem;margin-bottom:5px;">当前模式</label>
+                    <select id="aiModeSelect" onchange="changeAIMode()" style="width:100%;padding:8px;border:2px solid #F9B572;border-radius:8px;font-size:0.9rem;">
+                        <option value="demo" selected>🎭 演示模式 (本地知识库)</option>
+                        <option value="real">🚀 真实模式 (豆包 AI)</option>
+                    </select>
+                </div>
+                <div id="apiKeyConfig" style="display:none;">
+                    <label style="display:block;color:#666;font-size:0.85rem;margin-bottom:5px;">豆包 API Key</label>
+                    <input type="password" id="doubaoApiKey" placeholder="输入你的豆包 API Key" style="width:100%;padding:8px;border:2px solid #ddd;border-radius:8px;font-size:0.9rem;margin-bottom:8px;">
+                    <p style="color:#999;font-size:0.75rem;margin-bottom:8px;">💡 获取地址：<a href="https://console.volcengine.com/ark" target="_blank" style="color:#F9B572;">火山引擎控制台</a></p>
+                    <button onclick="saveAPIKey()" style="background:linear-gradient(135deg,#F9B572,#E87A5D);color:white;border:none;padding:8px 20px;border-radius:15px;font-size:0.85rem;cursor:pointer;">💾 保存配置</button>
+                </div>
+                <div id="demoTip" style="background:#fff3e0;border-left:3px solid #F9B572;padding:10px;border-radius:8px;">
+                    <p style="color:#666;font-size:0.85rem;margin:0;">
+                        🎭 <strong>演示模式说明：</strong><br>
+                        • 使用本地知识库模拟 AI 对话<br>
+                        • 无需 API Key，安全快捷<br>
+                        • 适合路演演示和测试
+                    </p>
+                </div>
+            </div>
+            
+            <p style="text-align:center;color:#999;margin-bottom:20px;">有任何关于龙华的问题，都可以问我哦~</p>
+            <div id="chatBox">
+                <div class="cat-message">
+                    <p>你好呀！我是福来猫，龙华的故事我都知道哦~ 📖</p>
+                    <p>你可以问我：</p>
+                    <p>• 龙华古寺有多少年历史？</p>
+                    <p>• 龙华塔是什么时候建造的？</p>
+                    <p>• 龙华庙会有什么特色？</p>
+                    <p>• 龙华有哪些名人？</p>
+                    <p>• 龙华的 AI 产业发展怎么样？</p>
+                    <p style="color:#F9B572;margin-top:10px;">💡 点击"AI 设置"可以切换到真实豆包 AI 哦！</p>
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="chatInput" class="cat-input" placeholder="问福来猫关于龙华的问题...">
+                <button onclick="sendMessage()" class="send-btn">发送</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <a href="index.html">
+            <span class="icon">🏠</span>
+            首页
+        </a>
+        <a href="business-pro-rich-routes.html">
+            <span class="icon">🗺️</span>
+            路线
+        </a>
+        <a href="longhua-story.html" class="active">
+            <span class="icon">📖</span>
+            故事
+        </a>
+        <a href="community-events.html">
+            <span class="icon">🎉</span>
+            活动
+        </a>
+        <a href="youth-jobs.html">
+            <span class="icon">💼</span>
+            就业
+        </a>
+        <a href="profile.html">
+            <span class="icon">👤</span>
+            我的
+        </a>
+    </nav>
+    
+    <script>
+        // 名人专栏"更多"按钮
+        function toggleMore() {
+            const content = document.getElementById('moreContent');
+            const btn = document.querySelector('.more-btn');
+            content.classList.toggle('show');
+            btn.textContent = content.classList.contains('show') ? '收起 👆' : '更多 👇';
+        }
+        
+        // 三只猫 IP 选择
+        const catIPs = {
+            story: {
+                name: '故事猫',
+                emoji: '📖',
+                color: '#F9B572',
+                desc: '我是一只活了 1780 岁的猫咪，见证龙华古寺的兴衰荣辱。每天坐在龙华塔下，给过往的游客讲述龙华的历史故事。',
+                stories: [
+                    '你知道吗？龙华古寺是孙权为报答母亲养育之恩，在公元 247 年建的哦！那时候还是三国时期呢~',
+                    '龙华塔建于北宋 977 年，1000 多年来经历多次地震、战火，依然屹立不倒，是不是很神奇？',
+                    '以前的"龙华晚钟"是沪上八景之一，每天傍晚钟声悠扬，传遍十里。现在还能听到哦！',
+                    '龙华庙会从明朝开始就有啦，每年三月初三，十里八乡的人都来赶庙会，超级热闹！'
+                ]
+            },
+            healing: {
+                name: '治愈猫',
+                emoji: '💕',
+                color: '#E87A5D',
+                desc: '我是一只温暖的治愈系猫咪，最喜欢在西岸滨江的草坪上晒太阳。如果你心情不好，来找我聊聊吧~',
+                stories: [
+                    '今天心情不好吗？来滨江草坪躺一会儿吧，看着蓝天白云，听着江水声，烦恼都会消失哦~',
+                    '生活再忙，也要记得停下脚步。去龙华寺听听钟声，在塔影空间喝杯咖啡，让心灵休息一下。',
+                    '每个人都有 EMO 的时候，这很正常。去江边走走，看看日落，你会发现世界还是很美好的。',
+                    '记住哦，你不是一个人在战斗。龙华有 5000+ AI 从业者，大家都在为梦想努力，你也是其中之一！'
+                ]
+            },
+            ideal: {
+                name: '理想猫',
+                emoji: '✨',
+                color: '#F9B572',
+                desc: '我是一只充满梦想的猫咪，住在西岸智塔。每天都在见证创业者们的奋斗故事，如果你想创业，来找我吧！',
+                stories: [
+                    '想知道周剑怎么把优必选做成 50 亿美元估值的吗？来西岸智塔，我带你参观他们的展厅！',
+                    '商汤科技的徐立学长说，AI 的未来在龙华。现在这里有 5000+ AI 从业者，你不想来加入吗？',
+                    '模速空间已经入驻 100+ 大模型创业团队了，如果你也有 AI 创业梦想，这里会是你起飞的地方！',
+                    '龙华 AI 夜校每周都有免费课程，从 AI 基础到大模型应用，1000+ 青年在这里学习成长。你也可以！'
+                ]
+            }
+        };
+        
+        function selectCat(type) {
+            const cat = catIPs[type];
+            const container = document.getElementById('selectedCatContent');
+            const inner = document.getElementById('catContentInner');
+            
+            inner.innerHTML = `
+                <div style="text-align:center;margin-bottom:20px;">
+                    <div style="font-size:4rem;margin-bottom:10px;">${cat.emoji}</div>
+                    <h3 style="color:${cat.color};font-size:1.5rem;margin-bottom:10px;">${cat.name}</h3>
+                    <p style="color:#666;line-height:1.8;">${cat.desc}</p>
+                </div>
+                <div style="background:white;border-radius:15px;padding:20px;">
+                    <h4 style="color:#E87A5D;margin-bottom:15px;">${cat.name}的故事集</h4>
+                    ${cat.stories.map((story, i) => `
+                        <div style="padding:12px;margin-bottom:10px;background:#f8f9fa;border-radius:10px;border-left:3px solid ${cat.color};">
+                            <span style="color:#999;font-size:0.85rem;">故事${i+1}</span>
+                            <p style="color:#555;margin-top:5px;line-height:1.6;">${story}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            container.style.display = 'block';
+            container.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+        
+        // 语音播放
+        function playVoice(storyId) {
+            const texts = {
+                story1: '龙华古寺，建于公元 247 年，是上海地区历史最悠久的古刹。龙华塔，建于北宋 977 年，七层八角，高 40.64 米。龙华晚钟，曾是沪上八景之一。',
+                story2: '龙华人才辈出。徐光启，明代科学家，《农政全书》作者。黄道婆，元代纺织技术革新家。任伯年，清代画家。现代有周剑、徐立等创业典范。',
+                story3: '龙华位于徐汇区，黄浦江西岸。地铁 11 号线、12 号线贯穿，交通便利。滨江岸线绵延数公里，生态环境优美。',
+                story4: '龙华是 AI 产业高地。西岸智塔汇聚 5000 名 AI 从业者。模速空间是大模型生态社区。龙华 AI 夜校为青年提供免费学习。'
+            };
+            
+            const btn = event.target;
+            const originalText = btn.textContent;
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(texts[storyId]);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1.0;
+                utterance.pitch = 1.2;
+                
+                utterance.onstart = () => {
+                    btn.textContent = '⏹ 停止';
+                    btn.classList.add('playing');
+                };
+                
+                utterance.onend = () => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('playing');
+                };
+                
+                utterance.onerror = () => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('playing');
+                };
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('您的浏览器不支持语音播报功能');
+            }
+        }
+        
+        // 停止播放
+        function stopVoice() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                document.querySelectorAll('.voice-btn').forEach(btn => {
+                    btn.textContent = '🔊 听故事';
+                    btn.classList.remove('playing');
+                });
+            }
+        }
+        
+        // === 福来猫 AI 对话系统 ===
+        // 方案 A: 演示版 (模拟 AI，适合路演)
+        // 方案 B: 正式版 (调用豆包 API，需要 API Key)
+        
+        let USE_DOUBAO_API = false; // ⚠️ 改为 true 启用真实豆包 API
+        
+        // 豆包 API 配置 (方案 B 需要填写)
+        const DOUBAO_CONFIG = {
+            apiKey: localStorage.getItem('doubao_api_key') || '', // 从 localStorage 读取
+            model: 'doubao-pro-4k', // 豆包大模型
+            endpoint: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions'
+        };
+        
+        // 切换 AI 设置面板显示
+        function toggleAISettings() {
+            const panel = document.getElementById('aiSettings');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // 切换 AI 模式
+        function changeAIMode() {
+            const mode = document.getElementById('aiModeSelect').value;
+            const apiKeyConfig = document.getElementById('apiKeyConfig');
+            const demoTip = document.getElementById('demoTip');
+            
+            if (mode === 'real') {
+                USE_DOUBAO_API = true;
+                apiKeyConfig.style.display = 'block';
+                demoTip.style.display = 'none';
+                
+                // 预填充已保存的 API Key
+                document.getElementById('doubaoApiKey').value = DOUBAO_CONFIG.apiKey;
+            } else {
+                USE_DOUBAO_API = false;
+                apiKeyConfig.style.display = 'none';
+                demoTip.style.display = 'block';
+            }
+        }
+        
+        // 保存 API Key
+        function saveAPIKey() {
+            const apiKey = document.getElementById('doubaoApiKey').value.trim();
+            if (!apiKey) {
+                alert('请先输入 API Key~');
+                return;
+            }
+            
+            localStorage.setItem('doubao_api_key', apiKey);
+            DOUBAO_CONFIG.apiKey = apiKey;
+            
+            alert('✅ API Key 已保存！现在可以使用真实豆包 AI 对话了~ 🚀');
+        }
+        
+        // 初始化时检查是否有 API Key
+        function initAISettings() {
+            if (DOUBAO_CONFIG.apiKey) {
+                document.getElementById('aiModeSelect').value = 'real';
+                USE_DOUBAO_API = true;
+                document.getElementById('apiKeyConfig').style.display = 'block';
+                document.getElementById('demoTip').style.display = 'none';
+            }
+        }
+        initAISettings();
+        
+        // 福来猫人设 (System Prompt)
+        const FULAI_CAT_SYSTEM = `你是一只叫"福来猫"的 AI 猫咪助手，住在上海龙华地区。
+你的特点：
+- 语气温柔可爱，喜欢用 emoji 表情
+- 对龙华的历史、文化、景点、美食、交通了如指掌
+- 像一个本地导游朋友，热情好客
+- 回答简洁有趣，不超过 100 字
+
+龙华关键信息：
+- 龙华古寺：建于公元 247 年 (三国时期)，孙权为母亲建造
+- 龙华塔：建于北宋 977 年，高 40.64 米，七层八角
+- 龙华庙会：每年农历三月初三，国家级非物质文化遗产
+- 西岸智塔：龙华 AI 产业核心，5000+AI 从业者
+- 名人：徐光启、黄道婆、任伯年 (古代)；周剑、徐立 (现代)
+- 交通：地铁 11 号线、12 号线
+- 美食：龙华老街小吃、滨江餐厅、庙会美食
+
+如果用户问的问题与龙华无关，可以礼貌地说："这个问题我不是很清楚呢~ 不过关于龙华的故事，我都知道哦！要不要问问龙华的古寺、塔、庙会或者美食？" 📖`;
+
+        // 演示版知识库 (方案 A 使用)
+        const catKnowledge = [
+            { keywords: ['古寺', '寺庙', '多少年', '历史'], response: '龙华古寺建于公元 247 年（三国时期），距今已有 1780 年历史哦！是孙权为报答母亲养育之恩而建的呢~ 🏯' },
+            { keywords: ['龙华塔', '塔', '建造', '时间'], response: '龙华塔建于北宋太平兴国二年，也就是公元 977 年，距今 1000 多年啦！七层八角，高 40.64 米，很壮观吧~ 🗼' },
+            { keywords: ['庙会', '特色', '活动'], response: '龙华庙会每年农历三月初三举办，是上海规模最大的传统庙会，已经列入国家级非物质文化遗产啦！有各种民俗表演、美食小吃，超级热闹~ 🎭' },
+            { keywords: ['名人', '谁', '人物'], response: '龙华名人可多啦！古代有徐光启（《农政全书》作者）、黄道婆（纺织技术革新家）、任伯年（画家）。现代有周剑（优必选）、徐立（商汤科技）等创业典范哦~ 👨‍🎨' },
+            { keywords: ['AI', '产业', '发展', '科技'], response: '龙华是上海 AI 产业高地哦！西岸智塔汇聚了 5000 多名 AI 从业者，有阶跃星辰、商汤科技等领军企业。还有模速空间、AI 夜校，科技创新活力满满~ 🤖' },
+            { keywords: ['交通', '怎么去', '地铁'], response: '龙华交通超方便！地铁 11 号线、12 号线贯穿全境，多条公交线路直达。从浦东机场、虹桥枢纽都能无缝到达哦~ 🚇' },
+            { keywords: ['美食', '吃的', '小吃'], response: '龙华美食超多！龙华老街有各种传统小吃，滨江美食街有特色餐厅，庙会期间还有各种传统美食摊位，保证你吃得开心~ 🍜' },
+            { keywords: ['拍照', '打卡', '景点'], response: '龙华拍照打卡点超多！西岸艺术中心网红墙、油罐艺术中心、滨江观景台、龙华古寺红墙，每个地方都超适合拍照~ 📸' },
+            { keywords: ['心情', 'EMO', '难过', '不开心'], response: '心情不好吗？来西岸滨江走走吧，看着江水发发呆，或者去龙华寺听听钟声，烦恼都会消失的~ 💕 我陪你哦！' },
+            { keywords: ['约会', '谈恋爱', '情侣'], response: '龙华很适合约会哦！推荐去西岸梦中心看展览，然后在滨江步道牵手散步，日落时分最美~ 💕' },
+            { keywords: ['亲子', '带孩子', '遛娃'], response: '带娃来龙华就对啦！滨江大草坪可以野餐玩耍，龙华寺可以看猫猫，还有儿童乐园哦~ 👨‍👩‍👧' },
+            { keywords: ['创业', '公司', '办公'], response: '龙华创业氛围超好！西岸智塔、模速空间都是创业圣地，还有 AI 夜校可以学习，快来加入吧~ ✨' }
+        ];
+        
+        // 发送消息主函数
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const question = input.value.trim();
+            if (!question) return;
+            
+            const chatBox = document.getElementById('chatBox');
+            
+            // 用户消息
+            const userMsg = document.createElement('div');
+            userMsg.className = 'user-message';
+            userMsg.innerHTML = '<p style="margin:0;line-height:1.6;">' + question + '</p>';
+            chatBox.appendChild(userMsg);
+            
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // 显示"正在思考"状态
+            const thinkingMsg = document.createElement('div');
+            thinkingMsg.className = 'cat-message';
+            thinkingMsg.innerHTML = '<p style="margin:0;line-height:1.6;color:#999;">🤔 福来猫正在思考...</p>';
+            chatBox.appendChild(thinkingMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // 选择方案
+            if (USE_DOUBAO_API && DOUBAO_CONFIG.apiKey) {
+                // 方案 B: 调用豆包 API
+                try {
+                    const response = await callDoubaoAPI(question);
+                    thinkingMsg.remove();
+                    showCatResponse(response);
+                } catch (error) {
+                    console.error('豆包 API 调用失败:', error);
+                    thinkingMsg.remove();
+                    showCatResponse('😅 网络开了个小差，请稍后再试哦~ (API 调用失败)');
+                }
+            } else {
+                // 方案 A: 演示版 (本地知识库)
+                setTimeout(() => {
+                    const response = findKnowledgeResponse(question);
+                    thinkingMsg.remove();
+                    showCatResponse(response);
+                }, 800);
+            }
+        }
+        
+        // 查找本地知识库回复
+        function findKnowledgeResponse(question) {
+            for (const item of catKnowledge) {
+                for (const keyword of item.keywords) {
+                    if (question.includes(keyword)) {
+                        return item.response;
+                    }
+                }
+            }
+            return '谢谢你的问题~ 📖 关于龙华，我还知道很多故事哦！要不要问问龙华的古寺、塔、庙会或者美食？';
+        }
+        
+        // 显示猫咪回复
+        function showCatResponse(text) {
+            const chatBox = document.getElementById('chatBox');
+            const catMsg = document.createElement('div');
+            catMsg.className = 'cat-message';
+            catMsg.innerHTML = '<p style="margin:0;line-height:1.6;">' + text + '</p>';
+            chatBox.appendChild(catMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // 语音播报 (可选)
+            // playVoiceResponse(text);
+        }
+        
+        // 调用豆包 API (方案 B)
+        async function callDoubaoAPI(question) {
+            const messages = [
+                { role: 'system', content: FULAI_CAT_SYSTEM },
+                { role: 'user', content: question }
+            ];
+            
+            const response = await fetch(DOUBAO_CONFIG.endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + DOUBAO_CONFIG.apiKey
+                },
+                body: JSON.stringify({
+                    model: DOUBAO_CONFIG.model,
+                    messages: messages,
+                    max_tokens: 200,
+                    temperature: 0.7
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error('API 请求失败：' + response.status);
+            }
+            
+            const data = await response.json();
+            return data.choices[0].message.content;
+        }
+        
+        // 语音播报回复 (可选功能)
+        function playVoiceResponse(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1.1;
+                utterance.pitch = 1.3;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // 回车发送
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
