@@ -10,8 +10,7 @@
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "format": "prettier --write src/",
     "type-check": "vue-tsc -b",
-    "tailwind:build": "tailwindcss -i ./src/style.css -o ./dist/output.css --minify",
-    "test": "node --test tests/demo.test.mjs"
+    "tailwind:build": "tailwindcss -i ./src/style.css -o ./dist/output.css --minify"
   },
   "dependencies": {
     "@amap/amap-jsapi-loader": "^1.0.1",
